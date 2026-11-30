@@ -42,6 +42,7 @@ The five pages share the English page's contentId, so each lists the others as l
 
 | Brochure | Page | Article id |
 |---|---|---|
+| IP9-10184 Newly Built Villa, Nova Santa Ponsa | [/brochures/ip9-10184.html](https://www.imperial-properties.com/brochures/ip9-10184.html) | `6c8f018ab4a5cc2eb7343a253e10a502` |
 | IP2-10337 Three Villas Above Port Andratx | [/brochures/ip2-10337.html](https://www.imperial-properties.com/brochures/ip2-10337.html) | `cbb81705856be77a269a3a252fd7ed8f` |
 | IP2-10322 Frontline Villa, Sol de Mallorca | [/brochures/ip2-10322.html](https://www.imperial-properties.com/brochures/ip2-10322.html) | `38a7207d6ee4fe97f18b3a252fd7ec79` |
 | IP2-10886 Garden Apartment, Nova Santa Ponsa | [/brochures/ip2-10886.html](https://www.imperial-properties.com/brochures/ip2-10886.html) | `af9749324be72b13e6a73a252fd7ea36` |
@@ -56,7 +57,11 @@ python3 tools/split_brochure.py brochures/ip2-10886.html ip2-10886 https://media
 
 writes `build/<ref>/page.html` (the article body) and `build/<ref>/files/` (upload each with `POST websites/documents?name=…`). The originals stay in `brochures/`, the card covers in `brochures/covers/`. Each published brochure was checked pixel-identical to its original after four page turns.
 
-Property pages with a brochure get a **Brochure** button (in the page's language) beside WhatsApp, Call and Arrange a viewing, opening the brochure in a new tab; on phones it takes its own line. It comes from the "Property brochure button" body fragment (`articles/propertyBrochureButton.html`, id `37d241bea8213d698f583a253de3d268`), which `tools/brochures_pages.py` also writes from the brochure list.
+Property pages with a brochure (IP2- and IP9- references) get a **Brochure** button (in the page's language) beside WhatsApp, Call and Arrange a viewing, opening the brochure in a new tab; on phones it takes its own line. It comes from the "Property brochure button" body fragment (`articles/propertyBrochureButton.html`, id `37d241bea8213d698f583a253de3d268`), which `tools/brochures_pages.py` also writes from the brochure list.
+
+IP9-10184 was built from the IP2-10886 flipbook by `tools/make_brochure_ip9_10184.py` (photos from the listing's gallery, wording from the listing).
+
+**Phone page turns.** On phones the page turn was a 3D flip with a full-page dimming layer, which flickered on iPhones. `tools/phone_flip_fix.py` replaces it, in single-page view only, with a short cross-fade; two-page spreads are unchanged. IP9-10184 has it; the three earlier brochures do not yet (`python3 tools/phone_flip_fix.py brochures/<file>`, then split, upload and update as above). It has been checked in Chromium only, so test on an iPhone.
 
 To add a brochure: split it, upload its files, create the type 26 article at `/brochures/<ref>.html`, photograph its cover for the card, add it and its wording in each language to `tools/brochures_pages.py`, run it, and update the five pages and the "Property brochure button" fragment.
 

@@ -153,5 +153,16 @@
       "name": "Property brochure button",
       "publish": true
     }
+  },
+  "brochure10184": {
+    "id": "6c8f018ab4a5cc2eb7343a253e10a502",
+    "file": "build/ip9-10184/page.html",
+    "source": "brochures/ip9-10184.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure · Newly Built Villa · Nova Santa Ponsa · IP9-10184",
+      "location": "/brochures/ip9-10184.html",
+      "publish": true
+    }
   }
 }

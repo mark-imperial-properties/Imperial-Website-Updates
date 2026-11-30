@@ -2,10 +2,10 @@
 /* Property pages: a Brochure button beside WhatsApp and Call when the property has a brochure.
    Written by tools/brochures_pages.py; the row itself comes from the "Property contact buttons" fragment. */
 (function () {
-    var BROCHURES = {"IP2-10337": "/brochures/ip2-10337.html", "IP2-10322": "/brochures/ip2-10322.html", "IP2-10886": "/brochures/ip2-10886.html"};
+    var BROCHURES = {"IP9-10184": "/brochures/ip9-10184.html", "IP2-10337": "/brochures/ip2-10337.html", "IP2-10322": "/brochures/ip2-10322.html", "IP2-10886": "/brochures/ip2-10886.html"};
     var LABELS = {"en": "Brochure", "es": "Folleto", "de": "Broschüre", "fr": "Brochure", "ru": "Брошюра"};
     function add() {
-        var ref = location.pathname.match(/\/(IP2-\d+)-/i);
+        var ref = location.pathname.match(/\/(IP\d+-\d+)-/i);
         var href = ref && BROCHURES[ref[1].toUpperCase()];
         if (!href || document.getElementById("wsPropertyBrochure")) return true;
         var row = document.getElementById("wsPropertyContact");
