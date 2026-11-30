@@ -61,7 +61,7 @@ Property pages with a brochure (IP2- and IP9- references) get a **Brochure** but
 
 IP9-10184 was built from the IP2-10886 flipbook by `tools/make_brochure_ip9_10184.py` (photos from the listing's gallery, wording from the listing).
 
-**Phone page turns.** On phones the page turn was a 3D flip with a full-page dimming layer, which flickered on iPhones. `tools/phone_flip_fix.py` replaces it, in single-page view only, with a short cross-fade; two-page spreads are unchanged. IP9-10184 has it; the three earlier brochures do not yet (`python3 tools/phone_flip_fix.py brochures/<file>`, then split, upload and update as above). It has been checked in Chromium only, so test on an iPhone.
+**Phone page turns.** All four brochures use the original 3D page turn, which works well on Android. On iPhones it can flicker (a grey flash while turning). `tools/phone_flip_fix.py` is an unused alternative that cross-fades instead of flipping on phones; it was tried and not kept because the page turn is wanted.
 
 To add a brochure: split it, upload its files, create the type 26 article at `/brochures/<ref>.html`, photograph its cover for the card, add it and its wording in each language to `tools/brochures_pages.py`, run it, and update the five pages and the "Property brochure button" fragment.
 

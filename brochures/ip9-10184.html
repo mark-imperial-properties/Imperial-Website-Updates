@@ -298,17 +298,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .pg .note-ai{position:absolute;right:7cqw;bottom:3.2cqw;z-index:3;margin:0;font-family:var(--label);font-size:max(6.5px,1.2cqw);letter-spacing:.12em;
   text-transform:uppercase;color:rgba(250,248,245,.6)}
 
-/* phone page turn: cross-fade */
-body.single .face::before{display:none!important}
-body.single .leaf,body.single .leaf.flipped,body.single .leaf.fwd,body.single .leaf.bwd{transform:none!important;transition:none!important}
-body.single .face,body.single .face.back{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;visibility:hidden;opacity:0}
-body.single .face.prev{visibility:visible;opacity:1;z-index:1}
-body.single .face.on{visibility:visible;opacity:1;z-index:2;animation:pgin .3s ease-out}
-body.single .leaf.pg-under{z-index:40!important}
-body.single .leaf.pg-top{z-index:50!important}
-body.single .face.back::after{background:linear-gradient(to right,rgba(0,0,0,.26) 0,rgba(0,0,0,.08) 2.2%,rgba(0,0,0,0) 7%)}
-@keyframes pgin{from{opacity:0}to{opacity:1}}
-@media print{body.single .face{visibility:visible!important;opacity:1!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -504,27 +493,13 @@ function layout(){
   book.classList.add('noanim'); render(); void book.offsetWidth; book.classList.remove('noanim');
 }
 
-/* phone page turn: cross-fade */
-let lastFace=null, prevTimer=0;
-function syncFaces(){
-  const all=[...book.querySelectorAll('.face')];
-  if(!single){ all.forEach(fc=>fc.classList.remove('on','prev')); leaves.forEach(l=>l.classList.remove('pg-top','pg-under')); lastFace=null; return }
-  const l=leaves[Math.floor(cur/2)], fc=l&&l.querySelector(cur%2?'.back':'.front');
-  if(!fc||fc===lastFace) return;
-  all.forEach(x=>x.classList.remove('prev')); leaves.forEach(x=>x.classList.remove('pg-top','pg-under'));
-  if(lastFace){ lastFace.classList.remove('on'); lastFace.classList.add('prev');
-    const pl=lastFace.closest('.leaf'); if(pl!==l) pl.classList.add('pg-under'); }
-  fc.classList.add('on'); l.classList.add('pg-top'); lastFace=fc;
-  clearTimeout(prevTimer); prevTimer=setTimeout(()=>{ all.forEach(x=>x.classList.remove('prev')); leaves.forEach(x=>x.classList.remove('pg-under')) },350);
-}
-
 function shift(){
-  if(single) return -pw;
+  if(single) return (cur%2===0)?-pw:0;
   return f===0?-pw/2:f===L?pw/2:0;
 }
 
 function render(){
-  hydrate(); if(typeof syncFilms==='function') setTimeout(syncFilms,0); syncFaces();
+  hydrate(); if(typeof syncFilms==='function') setTimeout(syncFilms,0);
   book.style.setProperty('--shift',shift()+'px');
   book.classList.toggle('at-start',f===0); book.classList.toggle('at-end',f===L);
   if(single){
