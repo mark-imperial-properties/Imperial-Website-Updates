@@ -45,7 +45,7 @@ CARDS = {
     "buy": '<aside class="card card-tl"><span class="lbl gold">Buying with confidence</span><b class="c-big">Open to all</b><p>No restrictions on foreign buyers. Title is recorded at the Land Registry, and we introduce trusted legal and tax advisers.</p><a class="more" href="https://www.imperial-properties.com/en/blog/balearic-government-non-resident-property-restrictions" target="_blank" rel="noopener">Non-resident buyers: the facts →</a></aside>',
 }
 
-TOC = [("The Villa", 2), ("The Pool", 3), ("Living", 4), ("The Kitchen", 5), ("Outdoors", 6), ("Bedrooms", 7),
+TOC = [("The Villa", 2), ("The Interior", 3), ("Living", 4), ("The Kitchen", 5), ("Outdoors", 6), ("Bedrooms", 7),
        ("Spaces & Details", 8), ("The Location", 9), ("Key Facts", 11), ("Arrange a Viewing", 12)]
 
 leaves = []
@@ -67,8 +67,8 @@ leaves.append((
     '<p>Offered by Imperial Properties, this first-occupancy villa stands in one of the most prestigious residential areas of south-west Mallorca. Three levels, linked by a private lift, are wrapped in floor-to-ceiling glazing, natural stone flooring and fine parquet.</p>'
     '<p>Four bedrooms, each with sea views, a designer LEICHT kitchen, a cinema room and a gym or multifunctional room complete the interiors, with full home automation throughout.</p>'
     '<div class="figs"><div><b>4</b><span>Bedrooms</span></div><div><b>5 + 1</b><span>Bathrooms</span></div><div><b>536 m²</b><span>Built</span></div><div><b>874 m²</b><span>Plot</span></div></div></div>' + folio(2) + '</div>',
-    '<div class="pg full" data-sec="The Pool">' + img("p01", "The saltwater infinity pool and the bay") + '<div class="shade"></div>'
-    '<div class="cap cap-bl"><span class="lbl">The Pool</span><span class="ttl">A saltwater infinity pool above the bay</span></div>' + CARDS["south"] + '</div>'))
+    '<div class="pg full" data-sec="The Interior">' + img("p07", "The hall and glass stair") + '<div class="shade"></div>'
+    '<div class="cap cap-bl"><span class="lbl">The Interior</span><span class="ttl">Glass, light and three levels</span></div>' + CARDS["south"] + '</div>'))
 
 # 2: living | kitchen
 leaves.append((
@@ -126,7 +126,7 @@ leaves.append((
 def main(photos):
     t = open("brochures/ip2-10886.html", encoding="utf-8").read()
     # photos
-    keys = ["p01", "p02", "p03", "p04", "p05", "p06", "p08", "p09", "p10", "p11"]  # p07 is not used
+    keys = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11"]
     data = {k: webp(f"{photos}/{k}.jpg", 1500, 76) for k in keys}
     splash = webp(f"{photos}/p01.jpg", 900, 55)
     t = re.sub(r'<script id="imgdata" type="application/json">.*?</script>',
