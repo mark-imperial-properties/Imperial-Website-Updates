@@ -3,7 +3,7 @@
     python3 tools/make_brochure_ip9_10184.py <photo folder with p01.jpg .. p11.jpg>
 
 Keeps the template's style sheet, fonts, logo and page-turn script, replaces the pages, the
-photos and the wording. The page turn is the original 3D flip (tools/phone_flip_fix.py is not applied).
+photos and the wording. The page turn is the original 3D flip; on phones only the dimming layer is removed.
 """
 import base64, io, json, re, sys
 from PIL import Image
@@ -142,6 +142,8 @@ def main(photos):
     t = t[:a] + "\n      " + body + t[z:]
     t = t.replace("<b>IP2-10886</b> · Nova Santa Ponsa", f"<b>{REF}</b> · Nova Santa Ponsa")
     t = re.sub(r'(<a class="enq" href=")[^"]*', lambda m: m.group(1) + WA, t)
+    # Phone only: no full-page dimming layer during the 3D page turn (the grey flash on iPhones)
+    t = t.replace("</style>", "/* phone: no dimming layer on page turns */\nbody.single .face::before{display:none!important}\n</style>", 1)
     open("brochures/ip9-10184.html", "w", encoding="utf-8").write(t)
     cov = Image.open(f"{photos}/p02.jpg").convert("RGB")
     print("written", len(t))
