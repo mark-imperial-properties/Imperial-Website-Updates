@@ -164,5 +164,181 @@
       "location": "/brochures/ip9-10184.html",
       "publish": true
     }
+  },
+  "brochure10184.de": {
+    "id": "75031f82f90abb795c973a253f5f4da8",
+    "file": "build/de/ip9-10184/page.html",
+    "source": "brochures/de/ip9-10184.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [DE] · Newly Built Villa · Nova Santa Ponsa · IP9-10184",
+      "location": "/brochures/de/ip9-10184.html",
+      "publish": true
+    }
+  },
+  "brochure10337.de": {
+    "id": "3cf206f44a5eccb208a53a253f5f6f1d",
+    "file": "build/de/ip2-10337/page.html",
+    "source": "brochures/de/ip2-10337.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [DE] · Three Villas Above Port Andratx · Port d'Andratx · IP2-10337",
+      "location": "/brochures/de/ip2-10337.html",
+      "publish": true
+    }
+  },
+  "brochure10322.de": {
+    "id": "dd44d94f0973646cbf2d3a253f5f848c",
+    "file": "build/de/ip2-10322/page.html",
+    "source": "brochures/de/ip2-10322.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [DE] · Frontline Villa · Sol de Mallorca · IP2-10322",
+      "location": "/brochures/de/ip2-10322.html",
+      "publish": true
+    }
+  },
+  "brochure10886.de": {
+    "id": "b9056c6c63014884ffec3a253f5f9d63",
+    "file": "build/de/ip2-10886/page.html",
+    "source": "brochures/de/ip2-10886.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [DE] · Garden Apartment · Nova Santa Ponsa · IP2-10886",
+      "location": "/brochures/de/ip2-10886.html",
+      "publish": true
+    }
+  },
+  "brochure10184.es": {
+    "id": "7d077f64e1aade3596873a253f600121",
+    "file": "build/es/ip9-10184/page.html",
+    "source": "brochures/es/ip9-10184.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [ES] · Newly Built Villa · Nova Santa Ponsa · IP9-10184",
+      "location": "/brochures/es/ip9-10184.html",
+      "publish": true
+    }
+  },
+  "brochure10337.es": {
+    "id": "330a06fd539bad0f7b513a253f602156",
+    "file": "build/es/ip2-10337/page.html",
+    "source": "brochures/es/ip2-10337.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [ES] · Three Villas Above Port Andratx · Port d'Andratx · IP2-10337",
+      "location": "/brochures/es/ip2-10337.html",
+      "publish": true
+    }
+  },
+  "brochure10322.es": {
+    "id": "71d205561659ae1399ab3a253f603575",
+    "file": "build/es/ip2-10322/page.html",
+    "source": "brochures/es/ip2-10322.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [ES] · Frontline Villa · Sol de Mallorca · IP2-10322",
+      "location": "/brochures/es/ip2-10322.html",
+      "publish": true
+    }
+  },
+  "brochure10886.es": {
+    "id": "9406cda98078ef72d1383a253f604aff",
+    "file": "build/es/ip2-10886/page.html",
+    "source": "brochures/es/ip2-10886.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [ES] · Garden Apartment · Nova Santa Ponsa · IP2-10886",
+      "location": "/brochures/es/ip2-10886.html",
+      "publish": true
+    }
+  },
+  "brochure10184.fr": {
+    "id": "56eec0cca04584b993983a253f605499",
+    "file": "build/fr/ip9-10184/page.html",
+    "source": "brochures/fr/ip9-10184.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [FR] · Newly Built Villa · Nova Santa Ponsa · IP9-10184",
+      "location": "/brochures/fr/ip9-10184.html",
+      "publish": true
+    }
+  },
+  "brochure10337.fr": {
+    "id": "05c9c9372b5fbf8e51533a253f607366",
+    "file": "build/fr/ip2-10337/page.html",
+    "source": "brochures/fr/ip2-10337.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [FR] · Three Villas Above Port Andratx · Port d'Andratx · IP2-10337",
+      "location": "/brochures/fr/ip2-10337.html",
+      "publish": true
+    }
+  },
+  "brochure10322.fr": {
+    "id": "36ec9f8852eec51b64533a253f6087a0",
+    "file": "build/fr/ip2-10322/page.html",
+    "source": "brochures/fr/ip2-10322.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [FR] · Frontline Villa · Sol de Mallorca · IP2-10322",
+      "location": "/brochures/fr/ip2-10322.html",
+      "publish": true
+    }
+  },
+  "brochure10886.fr": {
+    "id": "14cbbef6f660b8e141583a253f60955b",
+    "file": "build/fr/ip2-10886/page.html",
+    "source": "brochures/fr/ip2-10886.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [FR] · Garden Apartment · Nova Santa Ponsa · IP2-10886",
+      "location": "/brochures/fr/ip2-10886.html",
+      "publish": true
+    }
+  },
+  "brochure10184.ru": {
+    "id": "183a707bdd091bb749ce3a253f60a0e2",
+    "file": "build/ru/ip9-10184/page.html",
+    "source": "brochures/ru/ip9-10184.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [RU] · Newly Built Villa · Nova Santa Ponsa · IP9-10184",
+      "location": "/brochures/ru/ip9-10184.html",
+      "publish": true
+    }
+  },
+  "brochure10337.ru": {
+    "id": "b751053bf8ffa9ce394e3a253f60d50b",
+    "file": "build/ru/ip2-10337/page.html",
+    "source": "brochures/ru/ip2-10337.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [RU] · Three Villas Above Port Andratx · Port d'Andratx · IP2-10337",
+      "location": "/brochures/ru/ip2-10337.html",
+      "publish": true
+    }
+  },
+  "brochure10322.ru": {
+    "id": "43db20e094117839173e3a253f60e4f5",
+    "file": "build/ru/ip2-10322/page.html",
+    "source": "brochures/ru/ip2-10322.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [RU] · Frontline Villa · Sol de Mallorca · IP2-10322",
+      "location": "/brochures/ru/ip2-10322.html",
+      "publish": true
+    }
+  },
+  "brochure10886.ru": {
+    "id": "428c76535b9e9dd60a173a253f60f41a",
+    "file": "build/ru/ip2-10886/page.html",
+    "source": "brochures/ru/ip2-10886.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [RU] · Garden Apartment · Nova Santa Ponsa · IP2-10886",
+      "location": "/brochures/ru/ip2-10886.html",
+      "publish": true
+    }
   }
 }

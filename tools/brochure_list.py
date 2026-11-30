@@ -33,7 +33,7 @@ BROCHURES = [
 
 # Languages each brochure has been translated into and published (the brochure is at /brochures/<lang>/<ref>.html).
 # A language that is not listed here links to the English brochure.
-TRANSLATED = {b["ref"]: [] for b in BROCHURES}
+TRANSLATED = {b["ref"]: ["es", "de", "fr", "ru"] for b in BROCHURES}
 
 
 def brochure_href(ref, lang):

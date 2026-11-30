@@ -26,7 +26,7 @@ TEXT = {
         "button": "Folleto",
         "crumbLabel": "Ruta de navegación", "home": "Inicio", "buy": "Comprar", "buyPath": "/es/comprar", "current": "Folletos",
         "eyebrow": "Propiedades exclusivas · Suroeste de Mallorca", "h1": "Folletos de propiedades",
-        "lede": "Hojee nuestros folletos de propiedades seleccionadas, con fotografías, superficies, la ubicación y un recorrido 3D cuando lo hay. Cada folleto se abre a pantalla completa, funciona en el móvil, la tableta o el ordenador, y puede imprimirlo o guardarlo como PDF. Los folletos están en inglés.",
+        "lede": "Hojee nuestros folletos de propiedades seleccionadas, con fotografías, superficies, la ubicación y un recorrido 3D cuando lo hay. Cada folleto se abre a pantalla completa, funciona en el móvil, la tableta o el ordenador, y puede imprimirlo o guardarlo como PDF.",
         "open": "Abrir folleto", "view": "Ver la propiedad", "alt": "Portada del folleto: {}",
         "cards": {
             "ip9-10184": ("Nova Santa Ponsa", "Villa de nueva construcción con vistas al mar", "IP9-10184 · Cuatro dormitorios · 536 m² · Piscina infinita"),
@@ -37,7 +37,7 @@ TEXT = {
         "button": "Broschüre",
         "crumbLabel": "Brotkrümelnavigation", "home": "Startseite", "buy": "Kaufen", "buyPath": "/de/kaufen", "current": "Broschüren",
         "eyebrow": "Exklusive Immobilien · Südwesten Mallorcas", "h1": "Immobilien-Broschüren",
-        "lede": "Blättern Sie durch unsere Broschüren zu ausgewählten Immobilien, mit Fotos, Flächenangaben, der Lage und einem 3D-Rundgang, wo es einen gibt. Jede Broschüre öffnet sich im Vollbild, funktioniert auf Smartphone, Tablet und Computer und lässt sich drucken oder als PDF speichern. Die Broschüren sind auf Englisch.",
+        "lede": "Blättern Sie durch unsere Broschüren zu ausgewählten Immobilien, mit Fotos, Flächenangaben, der Lage und einem 3D-Rundgang, wo es einen gibt. Jede Broschüre öffnet sich im Vollbild, funktioniert auf Smartphone, Tablet und Computer und lässt sich drucken oder als PDF speichern.",
         "open": "Broschüre öffnen", "view": "Zur Immobilie", "alt": "Titelseite der Broschüre: {}",
         "cards": {
             "ip9-10184": ("Nova Santa Ponsa", "Neubauvilla mit Meerblick", "IP9-10184 · Vier Schlafzimmer · 536 m² · Infinity-Pool"),
@@ -48,7 +48,7 @@ TEXT = {
         "button": "Brochure",
         "crumbLabel": "Fil d'Ariane", "home": "Accueil", "buy": "Acheter", "buyPath": "/fr/acheter", "current": "Brochures",
         "eyebrow": "Biens d'exception · Sud-ouest de Majorque", "h1": "Brochures immobilières",
-        "lede": "Feuilletez nos brochures consacrées à une sélection de biens, avec photos, surfaces, emplacement et visite virtuelle en 3D lorsqu'elle existe. Chaque brochure s'ouvre en plein écran, fonctionne sur téléphone, tablette ou ordinateur, et peut être imprimée ou enregistrée en PDF. Les brochures sont en anglais.",
+        "lede": "Feuilletez nos brochures consacrées à une sélection de biens, avec photos, surfaces, emplacement et visite virtuelle en 3D lorsqu'elle existe. Chaque brochure s'ouvre en plein écran, fonctionne sur téléphone, tablette ou ordinateur, et peut être imprimée ou enregistrée en PDF.",
         "open": "Ouvrir la brochure", "view": "Voir le bien", "alt": "Couverture de la brochure : {}",
         "cards": {
             "ip9-10184": ("Nova Santa Ponsa", "Villa neuve avec vue sur la mer", "IP9-10184 · Quatre chambres · 536 m² · Piscine à débordement"),
@@ -59,7 +59,7 @@ TEXT = {
         "button": "Брошюра",
         "crumbLabel": "Навигационная цепочка", "home": "Главная", "buy": "Купить", "buyPath": "/ru/kupit", "current": "Брошюры",
         "eyebrow": "Эксклюзивная недвижимость · Юго-запад Майорки", "h1": "Брошюры объектов",
-        "lede": "Листайте наши брошюры избранных объектов: фотографии, площади, расположение и 3D-тур, если он есть. Каждая брошюра открывается на весь экран, работает на телефоне, планшете и компьютере, её можно распечатать или сохранить в PDF. Брошюры на английском языке.",
+        "lede": "Листайте наши брошюры избранных объектов: фотографии, площади, расположение и 3D-тур, если он есть. Каждая брошюра открывается на весь экран, работает на телефоне, планшете и компьютере, её можно распечатать или сохранить в PDF.",
         "open": "Открыть брошюру", "view": "Смотреть объект", "alt": "Обложка брошюры: {}",
         "cards": {
             "ip9-10184": ("Нова Санта-Понса", "Новая вилла с видом на море", "IP9-10184 · Четыре спальни · 536 м² · Бассейн-инфинити"),

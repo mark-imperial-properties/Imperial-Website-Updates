@@ -67,6 +67,20 @@ IP9-10184 was built from the IP2-10886 flipbook by `tools/make_brochure_ip9_1018
 
 To add a brochure: split it, upload its files, create the type 26 article at `/brochures/<ref>.html`, photograph its cover for the card, add it and its wording in each language to `tools/brochures_pages.py`, run it, and update the five pages and the "Property brochure button" fragment.
 
+## Translated brochures (November 2026)
+
+Every brochure also exists in Spanish, German, French and Russian, at `/brochures/<lang>/<ref>.html` (for example `/brochures/de/ip2-10337.html`). Each language's Brochures page and each property page's Brochure button link to the brochure in the visitor's language; a brochure that is not translated yet links to the English one (`TRANSLATED` in `tools/brochure_list.py`).
+
+```
+python3 tools/translate_brochure.py extract      # build/translate/strings.json: every English string once, ids kept stable
+# translate it into build/translate/<lang>.json ({id: translation}), then
+python3 tools/translate_brochure.py apply de     # brochures/de/<ref>.html for every brochure
+node tests/check-brochure-overflow.js brochures/de/*.html
+RW_SESSION=<id> python3 tools/publish_translations.py de create   # or update
+```
+
+The translated pages use the same photo and font files on the CDN as the English ones, so nothing is uploaded. The translations were written by a model, not a native-speaking translator: they are worth a read-through by someone who speaks each language. `tests/check-brochure-overflow.js` flags text that runs off a page or over its page number. When a brochure changes in English, re-run `extract` (new strings get new ids), translate the new ones, then `apply` and `update` for each language.
+
 ## Publishing
 
 ```
