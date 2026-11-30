@@ -45,8 +45,9 @@ CARDS = {
     "buy": '<aside class="card card-tl"><span class="lbl gold">Buying with confidence</span><b class="c-big">Open to all</b><p>No restrictions on foreign buyers. Title is recorded at the Land Registry, and we introduce trusted legal and tax advisers.</p><a class="more" href="https://www.imperial-properties.com/en/blog/balearic-government-non-resident-property-restrictions" target="_blank" rel="noopener">Non-resident buyers: the facts →</a></aside>',
 }
 
-TOC = [("The Villa", 2), ("The Interior", 3), ("Living", 4), ("The Kitchen", 5), ("Outdoors", 6), ("Bedrooms", 7),
-       ("Spaces & Details", 8), ("The Location", 9), ("Key Facts", 11), ("Arrange a Viewing", 12)]
+TOC = [("The Villa", 2), ("The Interior", 3), ("The Film", 4), ("The Pool", 5), ("Living", 6), ("The Kitchen", 7), ("Outdoors", 8),
+       ("Bedrooms", 9), ("Spaces & Details", 10), ("The Location", 11), ("Key Facts", 13), ("Arrange a Viewing", 14)]
+VIMEO = "1248629534"  # the film on the listing page
 
 leaves = []
 
@@ -70,31 +71,39 @@ leaves.append((
     '<div class="pg full" data-sec="The Interior">' + img("p07", "The hall and glass stair") + '<div class="shade"></div>'
     '<div class="cap cap-bl"><span class="lbl">The Interior</span><span class="ttl">Glass, light and three levels</span></div>' + CARDS["south"] + '</div>'))
 
-# 2: living | kitchen
+# 2: the film | the pool
+leaves.append((
+    f'<div class="pg full film" data-vimeo="{VIMEO}" data-sec="The Film">{img("p02", "See the villa in motion", "50% 50%")}<div class="vbg"></div><div class="shade"></div>'
+    '<div class="cap cap-bl"><span class="lbl">The Film</span><span class="ttl">See the villa in motion</span>'
+    f'<button class="vplay" data-vimeo="{VIMEO}" aria-label="Watch the film with sound"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Watch with sound</span></button>'
+    f'<a class="vlink" href="https://vimeo.com/{VIMEO}" target="_blank" rel="noopener">Or watch on Vimeo →</a></div></div>',
+    full("p01", "The Pool", "A saltwater infinity pool above the bay", "", "50% 50%", "The Pool")))
+
+# 3: living | kitchen
 leaves.append((
     full("p04", "Living", "Floor-to-ceiling glass and the sea beyond", CARDS["here"], "50% 50%", "Living"),
     '<div class="pg stack" data-sec="The Kitchen">' + img("p06", "The kitchen and dining area", "50% 50%", "s1") + img("p03", "The coast and sea beyond", "50% 50%", "s2")
-    + '<div class="sb"><span class="lbl">The Kitchen</span><h3>A designer LEICHT kitchen</h3><p>Premium appliances by Gaggenau, Siemens and Bora sit beside an open-plan dining area, with a gas fireplace in the living space for cooler evenings.</p></div>' + folio(5) + '</div>'))
+    + '<div class="sb"><span class="lbl">The Kitchen</span><h3>A designer LEICHT kitchen</h3><p>Premium appliances by Gaggenau, Siemens and Bora sit beside an open-plan dining area, with a gas fireplace in the living space for cooler evenings.</p></div>' + folio(7) + '</div>'))
 
-# 3: terrace | bedroom
+# 4: terrace | bedroom
 leaves.append((
     full("p05", "Outdoors", "Dining on the terrace above the bay", CARDS["safe"], "50% 50%", "Outdoors"),
     full("p08", "Bedrooms", "A principal suite with sea views", CARDS["school"], "50% 50%", "Bedrooms")))
 
-# 4: grid | location
+# 5: grid | location
 leaves.append((
     '<div class="pg grid" data-sec="Spaces &amp; Details"><div class="gh"><span class="lbl">Spaces &amp; Details</span><h3>Stone, wood and natural light</h3></div><div class="g4">'
     f'<figure>{img("p09", "Bathroom")}<figcaption>Bathroom</figcaption></figure>'
     f'<figure>{img("p10", "Outdoor kitchen and dining")}<figcaption>Outdoor kitchen and dining</figcaption></figure>'
     f'<figure>{img("p11", "Open living space")}<figcaption>Open living space</figcaption></figure>'
     f'<figure>{img("p02", "The villa at sunset")}<figcaption>The villa at sunset</figcaption></figure>'
-    '</div>' + folio(8) + '</div>',
+    '</div>' + folio(10) + '</div>',
     '<div class="pg txt" data-sec="The Location"><div class="in"><span class="lbl">The Location</span><h2>Close to Port Adriano</h2><span class="rule"></span>'
     '<p>The exclusive marina of Port Adriano, known for its elegant restaurants, boutiques and nautical lifestyle, is a short drive away. Several prestigious golf courses, tennis clubs, the marina of Santa Ponsa and a wide range of amenities are within easy reach.</p>'
     '<p>Palma International Airport can be reached in approximately 25 minutes.</p>'
-    '<dl class="glance"><dt>Port Adriano marina</dt><dd>Short drive</dd><dt>Golf courses</dt><dd>Nearby</dd><dt>Santa Ponsa marina</dt><dd>Nearby</dd><dt>Palma airport</dt><dd>≈ 25 min</dd></dl></div>' + folio(9) + '</div>'))
+    '<dl class="glance"><dt>Port Adriano marina</dt><dd>Short drive</dd><dt>Golf courses</dt><dd>Nearby</dd><dt>Santa Ponsa marina</dt><dd>Nearby</dd><dt>Palma airport</dt><dd>≈ 25 min</dd></dl></div>' + folio(11) + '</div>'))
 
-# 5: coast | key facts
+# 6: coast | key facts
 leaves.append((
     full("p03", "The Setting", "Towards the Malgrats Islands", "", "50% 50%"),
     '<div class="pg txt facts" data-sec="Key Facts"><div class="in"><span class="lbl">Key Facts</span><h2>At a glance</h2>\n<span class="rule"></span>'
@@ -103,16 +112,16 @@ leaves.append((
     '<tr><th>Built</th><td>536 m²</td></tr><tr><th>Plot</th><td>874 m²</td></tr><tr><th>Parking</th><td>3 places</td></tr><tr><th>Energy rating</th><td>Pending</td></tr></table>'
     '<ul class="chips"><li>Panoramic sea views</li><li>Saltwater infinity pool</li><li>Private lift, three floors</li><li>Cinema room</li><li>Gym / multifunctional room</li>'
     '<li>LEICHT kitchen</li><li>Underfloor heating</li><li>Photovoltaic panels</li><li>Home automation</li><li>Private garage</li></ul>'
-    '<p class="fine">Imperial Properties Inmobiliaria CB, on behalf of the vendor, provides this information for guidance only and without contractual obligation. Details may change or be withdrawn without notice; please verify independently. Agency commission is included in the price. VAT 10% and stamp duty 1.2% apply, plus notary, registry and legal fees.</p></div>' + folio(11) + '</div>'))
+    '<p class="fine">Imperial Properties Inmobiliaria CB, on behalf of the vendor, provides this information for guidance only and without contractual obligation. Details may change or be withdrawn without notice; please verify independently. Agency commission is included in the price. VAT 10% and stamp duty 1.2% apply, plus notary, registry and legal fees.</p></div>' + folio(13) + '</div>'))
 
-# 6: viewing | back cover
+# 7: viewing | back cover
 leaves.append((
     f'<div class="pg viewing" data-sec="Arrange a Viewing">{img("p05", "The terrace above the bay")}<div class="vw-shade"></div>' + CARDS["buy"]
     + '<div class="vw-in"><span class="lbl gold">Arrange a private viewing</span><h2>Visit the villa</h2><span class="rule"></span><p>Our multilingual team will show you the villa and its views at a time that suits you.</p>\n'
     f'<div class="cta"><a href="{WA}" target="_blank" rel="noopener" class="btn gold">WhatsApp us</a>\n'
     '<a href="tel:+34971692434" class="btn">Call +34 971 692 434</a>\n'
     f'<a href="mailto:info@imperial-properties.com?subject={REF}%20%E2%80%93%20viewing%20request" class="btn">info@imperial-properties.com</a>'
-    f'<a href="{LISTING}" target="_blank" rel="noopener" class="btn ghost">View the listing online</a></div></div>' + folio(12, True) + '</div>',
+    f'<a href="{LISTING}" target="_blank" rel="noopener" class="btn ghost">View the listing online</a></div></div>' + folio(14, True) + '</div>',
     '<div class="pg bcover"><div class="bk-in"><svg class="logo" viewBox="0 0 126685 17300"><use href="#ip-logo"/></svg>\n'
     '<span class="est">Since 1985 · A family business</span><span class="rule"></span>\n'
     '<div class="offices"><div><span class="lbl gold">Santa Ponsa · Main office</span><p>Avinguda del Rei Jaume I, 111, Local 5<br>07180 Santa Ponça, Illes Balears</p></div>\n'
