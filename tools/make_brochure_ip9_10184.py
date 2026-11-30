@@ -52,7 +52,7 @@ leaves = []
 
 # 0: cover | contents
 leaves.append((
-    f'<div class="pg cover">{img("p02", "The villa and its infinity pool at sunset")}<div class="cv-shade"></div>'
+    f'<div class="pg cover">{img("p01", "The villa and its infinity pool above the bay")}<div class="cv-shade"></div>'
     '<div class="cv-top"><svg class="logo" viewBox="0 0 126685 17300"><use href="#ip-logo"/></svg><span class="est">Est. 1985 · Mallorca</span></div>'
     '<div class="cv-bot"><span class="lbl gold">Exclusive · Nova Santa Ponsa · Mallorca</span><h1>Newly Built Villa<br><em>Nova Santa Ponsa</em></h1><span class="rule"></span>'
     f'<span class="ref">{REF} · Four bedrooms · Panoramic sea views</span></div></div>',
@@ -73,7 +73,7 @@ leaves.append((
 # 2: living | kitchen
 leaves.append((
     full("p04", "Living", "Floor-to-ceiling glass and the sea beyond", CARDS["here"], "50% 50%", "Living"),
-    '<div class="pg stack" data-sec="The Kitchen">' + img("p06", "The kitchen and dining area", "50% 50%", "s1") + img("p07", "The hall and glass stair", "50% 50%", "s2")
+    '<div class="pg stack" data-sec="The Kitchen">' + img("p06", "The kitchen and dining area", "50% 50%", "s1") + img("p03", "The coast and sea beyond", "50% 50%", "s2")
     + '<div class="sb"><span class="lbl">The Kitchen</span><h3>A designer LEICHT kitchen</h3><p>Premium appliances by Gaggenau, Siemens and Bora sit beside an open-plan dining area, with a gas fireplace in the living space for cooler evenings.</p></div>' + folio(5) + '</div>'))
 
 # 3: terrace | bedroom
@@ -87,7 +87,7 @@ leaves.append((
     f'<figure>{img("p09", "Bathroom")}<figcaption>Bathroom</figcaption></figure>'
     f'<figure>{img("p10", "Outdoor kitchen and dining")}<figcaption>Outdoor kitchen and dining</figcaption></figure>'
     f'<figure>{img("p11", "Open living space")}<figcaption>Open living space</figcaption></figure>'
-    f'<figure>{img("p03", "The coastline nearby")}<figcaption>The coastline nearby</figcaption></figure>'
+    f'<figure>{img("p02", "The villa at sunset")}<figcaption>The villa at sunset</figcaption></figure>'
     '</div>' + folio(8) + '</div>',
     '<div class="pg txt" data-sec="The Location"><div class="in"><span class="lbl">The Location</span><h2>Close to Port Adriano</h2><span class="rule"></span>'
     '<p>The exclusive marina of Port Adriano, known for its elegant restaurants, boutiques and nautical lifestyle, is a short drive away. Several prestigious golf courses, tennis clubs, the marina of Santa Ponsa and a wide range of amenities are within easy reach.</p>'
@@ -107,7 +107,7 @@ leaves.append((
 
 # 6: viewing | back cover
 leaves.append((
-    f'<div class="pg viewing" data-sec="Arrange a Viewing">{img("p02", "The villa at sunset")}<div class="vw-shade"></div>' + CARDS["buy"]
+    f'<div class="pg viewing" data-sec="Arrange a Viewing">{img("p05", "The terrace above the bay")}<div class="vw-shade"></div>' + CARDS["buy"]
     + '<div class="vw-in"><span class="lbl gold">Arrange a private viewing</span><h2>Visit the villa</h2><span class="rule"></span><p>Our multilingual team will show you the villa and its views at a time that suits you.</p>\n'
     f'<div class="cta"><a href="{WA}" target="_blank" rel="noopener" class="btn gold">WhatsApp us</a>\n'
     '<a href="tel:+34971692434" class="btn">Call +34 971 692 434</a>\n'
@@ -126,9 +126,9 @@ leaves.append((
 def main(photos):
     t = open("brochures/ip2-10886.html", encoding="utf-8").read()
     # photos
-    keys = [f"p{i:02d}" for i in range(1, 12)]
+    keys = ["p01", "p02", "p03", "p04", "p05", "p06", "p08", "p09", "p10", "p11"]  # p07 is not used
     data = {k: webp(f"{photos}/{k}.jpg", 1500, 76) for k in keys}
-    splash = webp(f"{photos}/p02.jpg", 900, 55)
+    splash = webp(f"{photos}/p01.jpg", 900, 55)
     t = re.sub(r'<script id="imgdata" type="application/json">.*?</script>',
                lambda m: '<script id="imgdata" type="application/json">' + json.dumps(data) + "</script>", t, flags=re.S)
     t = re.sub(r"<title>.*?</title>", f"<title>Newly Built Villa · Nova Santa Ponsa · {REF} · Imperial Properties</title>", t, count=1)

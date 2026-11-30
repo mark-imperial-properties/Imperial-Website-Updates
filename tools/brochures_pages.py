@@ -12,7 +12,7 @@ CDN = "https://media.realtyware.net/origins/44840e1891b9509a52c739e68c104369/doc
 
 # Newest first. "property" is the listing's address in each language (the hreflang links on its page).
 BROCHURES = [
-    {"ref": "ip9-10184", "property": {
+    {"ref": "ip9-10184", "cover": "brochure-ip9-10184-cover-pool.jpg", "property": {
         "en": "/en/IP9-10184-villa-nova-santa-ponsa-santa-ponsa-001799",
         "es": "/es/IP9-10184-villa-nova-santa-ponsa-santa-ponsa-001799",
         "de": "/de/IP9-10184-villa-nova-santa-ponsa-santa-ponsa-001799",
@@ -112,7 +112,7 @@ def page(lang):
         href = f"/brochures/{b['ref']}.html"
         cards.append(f"""      <article class="wsBrochureCard">
         <a class="wsBrochureCover" href="{href}" target="_blank" rel="noopener">
-          <img src="{CDN}/brochure-{b['ref']}-cover.jpg" alt="{esc(t['alt'].format(described))}" width="811" height="1147" loading="lazy">
+          <img src="{CDN}/{b.get('cover', 'brochure-' + b['ref'] + '-cover.jpg')}" alt="{esc(t['alt'].format(described))}" width="811" height="1147" loading="lazy">
         </a>
         <span class="wsBrochureWhere">{esc(where)}</span>
         <h2><a href="{href}" target="_blank" rel="noopener">{esc(title)}</a></h2>
