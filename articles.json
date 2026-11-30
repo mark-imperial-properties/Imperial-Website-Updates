@@ -144,5 +144,14 @@
       "title": "Брошюры объектов: эксклюзивная недвижимость на юго-западе Майорки",
       "description": "Листайте наши брошюры избранной эксклюзивной недвижимости на юго-западе Майорки: фотографии, площади, расположение и 3D-туры."
     }
+  },
+  "propertyBrochureButton": {
+    "id": "37d241bea8213d698f583a253de3d268",
+    "file": "articles/propertyBrochureButton.html",
+    "fields": {
+      "type": 8,
+      "name": "Property brochure button",
+      "publish": true
+    }
   }
 }
