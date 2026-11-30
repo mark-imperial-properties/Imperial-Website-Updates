@@ -8,35 +8,7 @@ wording to each language in TEXT, then publish the five pages.
 import json
 import re
 
-CDN = "https://media.realtyware.net/origins/44840e1891b9509a52c739e68c104369/documents"
-
-# Newest first. "property" is the listing's address in each language (the hreflang links on its page).
-BROCHURES = [
-    {"ref": "ip9-10184", "cover": "brochure-ip9-10184-cover-pool.jpg", "property": {
-        "en": "/en/IP9-10184-villa-nova-santa-ponsa-santa-ponsa-001799",
-        "es": "/es/IP9-10184-villa-nova-santa-ponsa-santa-ponsa-001799",
-        "de": "/de/IP9-10184-villa-nova-santa-ponsa-santa-ponsa-001799",
-        "fr": "/fr/IP9-10184-villa-nova-santa-ponsa-santa-ponsa-001799",
-        "ru": "/ru/IP9-10184-nova-santa-ponsa-santa-ponsa-calvia-001799"}},
-    {"ref": "ip2-10337", "property": {
-        "en": "/en/IP2-10337-villa-port-d-andratx-andratx-006AF2",
-        "es": "/es/IP2-10337-villa-puerto-de-andrach-andratx-006AF2",
-        "de": "/de/IP2-10337-villa-port-d-andratx-andratx-006AF2",
-        "fr": "/fr/IP2-10337-villa-port-d-andratx-andratx-006AF2",
-        "ru": "/ru/IP2-10337-port-d-andratx-andratx-mallorca-006AF2"}},
-    {"ref": "ip2-10322", "property": {
-        "en": "/en/IP2-10322-villa-sol-de-mallorca-calvia-006449",
-        "es": "/es/IP2-10322-villa-sol-de-mallorca-calvia-006449",
-        "de": "/de/IP2-10322-villa-sol-de-mallorca-calvia-006449",
-        "fr": "/fr/IP2-10322-villa-sol-de-mallorca-calvia-006449",
-        "ru": "/ru/IP2-10322-sol-de-mallorca-calvia-mallorca-006449"}},
-    {"ref": "ip2-10886", "property": {
-        "en": "/en/IP2-10886-apartment-nova-santa-ponsa-santa-ponsa-018C41",
-        "es": "/es/IP2-10886-apartamento-nova-santa-ponsa-santa-ponsa-018C41",
-        "de": "/de/IP2-10886-appartement-nova-santa-ponsa-santa-ponsa-018C41",
-        "fr": "/fr/IP2-10886-appartement-nova-santa-ponsa-santa-ponsa-018C41",
-        "ru": "/ru/IP2-10886-nova-santa-ponsa-santa-ponsa-calvia-018C41"}},
-]
+from brochure_list import BROCHURES, CDN, brochure_href
 
 TEXT = {
     "en": {
@@ -109,7 +81,7 @@ def page(lang):
         place = where.split(" · ")[0]
         letters = lambda s: re.sub(r"\W", "", s).lower()
         described = title if letters(place)[-6:] in letters(title) else f"{title}, {place}"
-        href = f"/brochures/{b['ref']}.html"
+        href = brochure_href(b["ref"], lang)
         cards.append(f"""      <article class="wsBrochureCard">
         <a class="wsBrochureCover" href="{href}" target="_blank" rel="noopener">
           <img src="{CDN}/{b.get('cover', 'brochure-' + b['ref'] + '-cover.jpg')}" alt="{esc(t['alt'].format(described))}" width="811" height="1147" loading="lazy">
@@ -155,7 +127,7 @@ def page(lang):
 
 def property_button():
     """The body fragment that adds a Brochure button to each property page that has one."""
-    links = {b["ref"].upper(): f"/brochures/{b['ref']}.html" for b in BROCHURES}
+    links = {b["ref"].upper(): {lang: brochure_href(b["ref"], lang) for lang in TEXT} for b in BROCHURES}
     labels = {lang: TEXT[lang]["button"] for lang in TEXT}
     return """<script>
 /* Property pages: a Brochure button beside WhatsApp and Call when the property has a brochure.
@@ -165,7 +137,9 @@ def property_button():
     var LABELS = %s;
     function add() {
         var ref = location.pathname.match(/\\/(IP\\d+-\\d+)-/i);
-        var href = ref && BROCHURES[ref[1].toUpperCase()];
+        var byLang = ref && BROCHURES[ref[1].toUpperCase()];
+        var lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+        var href = byLang && (byLang[lang] || byLang.en);
         if (!href || document.getElementById("wsPropertyBrochure")) return true;
         var row = document.getElementById("wsPropertyContact");
         if (!row) return false;
