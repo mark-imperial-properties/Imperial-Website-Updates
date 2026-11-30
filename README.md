@@ -1,5 +1,7 @@
 # Imperial Properties website
 
+Brochures are made **and** published from here: the flipbook kit is in `flipbook/` and the `/brochure` command in a Claude Code session does the whole job (see `CLAUDE.md`).
+
 Working files for [www.imperial-properties.com](https://www.imperial-properties.com), which runs on the RealtyWare agency website engine. The live website is the source of truth. These files are copies of its articles, plus the scripts and checks used to change them.
 
 ## Expose pages: photo layout (November 2026)
@@ -64,10 +66,11 @@ To add a brochure: split it, upload its files, create the type 26 article at `/b
 
 ```
 RW_SESSION=<session id> python3 publish.py pull styleSheet
-RW_SESSION=<session id> python3 publish.py update exposePhotoStrip
+RW_SESSION=<session id> python3 publish.py update brochures.en brochures.es propertyBrochureButton
+RW_SESSION=<session id> python3 tools/publish_brochure.py ip2-10886
 ```
 
-`articles.json` holds the origin and website ids and each article's id, file and fields. The session id is private: pass it in `RW_SESSION`, never commit it. The API token comes from the cloud environment's network secret for `nova.realtyware.net`. An update stops if the live article changed since the last pull or publish, so nobody's edit is overwritten unseen.
+`articles.json` holds the origin and website ids and each article's id, file and fields. The session id is private: pass it in `RW_SESSION`, never commit it. The API token comes from the cloud environment's network secret for `nova.realtyware.net`. An update stops if the live article differs from the version committed to Git, so nobody's edit on the website is overwritten unseen.
 
 ## Checks
 
@@ -78,7 +81,7 @@ cd tests && npm install
 node check-layout.js live
 ```
 
-They expect Chromium at `/opt/pw-browsers/chromium`, as in Claude Code cloud sessions. Without `live`, `check-layout.js`, `check-aimee-fade.js` and `check-swipe-and-arrows.js` test the local files by putting them in place of the live versions in the browser only.
+They expect Chromium at `/opt/pw-browsers/chromium`, as in Claude Code cloud sessions. Without `live`, `check-layout.js`, `check-aimee-fade.js` and `check-swipe-and-arrows.js` test the local files. `check-brochure.js <ref>` compares a published brochure with its original by putting them in place of the live versions in the browser only.
 
 ## Backups
 

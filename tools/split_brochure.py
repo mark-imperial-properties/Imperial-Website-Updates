@@ -54,7 +54,10 @@ def main(src, ref, cdn):
     if re.search(r"data:[a-z]+/[a-z0-9.+-]+;base64,", page):
         sys.exit("an embedded data address is left in the page")
     open(os.path.join(out, "page.html"), "w", encoding="utf-8", newline="").write(page)
-    print(json.dumps({"page_chars": len(page), "files": sorted(os.listdir(files))}))
+    result = {"page_chars": len(page), "files": sorted(os.listdir(files))}
+    print(json.dumps(result))
+    return result
 
 
-main(*sys.argv[1:])
+if __name__ == "__main__":
+    main(*sys.argv[1:])

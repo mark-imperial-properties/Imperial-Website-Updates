@@ -1,14 +1,19 @@
-"""Create or update a website article through the RealtyWare Websites API.
+"""Create, update or pull website articles through the RealtyWare Websites API.
 
+    RW_SESSION=<session id> python3 publish.py update <key> [<key> ...]
     RW_SESSION=<session id> python3 publish.py create <key>
-    RW_SESSION=<session id> python3 publish.py update <key> [field ...]
+    RW_SESSION=<session id> python3 publish.py pull <key> [<key> ...]
 
-The session id is private: pass it in RW_SESSION, never commit it.
-The API token is added by the cloud environment's network secret for nova.realtyware.net.
-Before an update, the live article is compared with the copy from the last pull or publish
-(.last/<key>), so a change someone made on the website is never overwritten unseen.
+<key> is an entry of articles.json (for example styleSheet, brochures.en, propertyBrochureButton).
+The session id is private: pass it in RW_SESSION, never commit it. The API token is added by
+the cloud environment's network secret for nova.realtyware.net.
+
+Before an update, the live article is compared with the version committed to Git (HEAD):
+if someone changed it on the website since, the update stops, so their edit is never lost.
+Pull it, look at the difference, and commit before trying again.
+Brochure pages (type 26) are published with tools/publish_brochure.py instead.
 """
-import json, os, sys, urllib.request
+import json, os, subprocess, sys, urllib.request
 
 
 def call(api, method, path, body=None):
@@ -16,33 +21,45 @@ def call(api, method, path, body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(f"{base}/{path}", data=data, method=method,
                                  headers={"Content-Type": "application/json", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as res:
+    with urllib.request.urlopen(req, timeout=120) as res:
         return json.loads(res.read() or "null")
 
 
-def main(action, key, *fields_named):
+def committed(path):
+    r = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True, encoding="utf-8")
+    return r.stdout if r.returncode == 0 else None
+
+
+def main(action, *keys):
     manifest = json.load(open("articles.json", encoding="utf-8"))
-    api, entry = manifest["_api"], manifest[key]
-    fields = {k: v for k, v in entry["fields"].items() if v not in (None, "")}
-    body = open(entry["file"], encoding="utf-8", newline="").read()
-    last = os.path.join(".last", key)
-    if action == "create":
-        entry["id"] = call(api, "POST", "articles", {**fields, "body": body})["data"]
-        json.dump(manifest, open("articles.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-    elif action == "update":
-        live = call(api, "GET", f"articles/{entry['id']}")["data"]["body"]
-        if os.path.exists(last) and live.rstrip() != open(last, encoding="utf-8", newline="").read().rstrip():
-            sys.exit(f"{key}: the live article changed since the last publish; pull and compare first")
-        changed = {"body": body, **{k: fields[k] for k in fields_named if k in fields}}
-        call(api, "PUT", f"articles/{entry['id']}", changed)
-    elif action == "pull":
-        open(entry["file"], "w", encoding="utf-8", newline="").write(call(api, "GET", f"articles/{entry['id']}")["data"]["body"])
-        body = open(entry["file"], encoding="utf-8", newline="").read()
-    else:
-        sys.exit("action must be create, update or pull")
-    os.makedirs(".last", exist_ok=True)
-    open(last, "w", encoding="utf-8", newline="").write(body)
-    print(action, key, "done")
+    api = manifest["_api"]
+    for key in keys:
+        entry = manifest[key]
+        path = entry["file"]
+        if action == "pull":
+            body = call(api, "GET", f"articles/{entry['id']}")["data"]["body"]
+            open(path, "w", encoding="utf-8", newline="").write(body)
+            print(f"pulled {key} -> {path}")
+            continue
+        body = open(path, encoding="utf-8", newline="").read()
+        fields = {k: v for k, v in entry["fields"].items() if v not in (None, "")}
+        if action == "create":
+            entry["id"] = call(api, "POST", "articles", {**fields, "body": body})["data"]
+            json.dump(manifest, open("articles.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+            print(f"created {key} ({entry['id']})")
+        elif action == "update":
+            live = call(api, "GET", f"articles/{entry['id']}")["data"]["body"]
+            last = committed(path)
+            if last is not None and live.strip() != last.strip() and live.strip() != body.strip():
+                sys.exit(f"{key}: the live article differs from the committed {path}; "
+                         f"someone changed it on the website. Pull it and compare first.")
+            call(api, "PUT", f"articles/{entry['id']}", {"body": body, **{k: v for k, v in fields.items() if k != "type"}})
+            print(f"updated {key}")
+        else:
+            sys.exit("action must be update, create or pull")
 
 
-main(*sys.argv[1:])
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    main(*sys.argv[1:])
