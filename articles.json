@@ -153,5 +153,221 @@
       "name": "Property brochure button",
       "publish": true
     }
+  },
+  "buy.de": {
+    "id": "39c9dd50d5a3b90e11f83a248ffe57eb",
+    "file": "articles/buy.de.html",
+    "fields": {
+      "type": 5,
+      "name": "Kaufen",
+      "language": "de",
+      "location": "/de/kaufen",
+      "navigation": true,
+      "ordinal": 2,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Immobilien kaufen auf Mallorca: Südwestküste",
+      "description": "Immobilien kaufen auf Mallorca: Villen, Apartments, Stadthäuser und Grundstücke an der Südwestküste, vom Familienmakler seit 1985.",
+      "contentId": "56c74bcd074769c81b213a22d8a51cc8"
+    }
+  },
+  "buy.en": {
+    "id": "56c74bcd074769c81b213a22d8a51cc8",
+    "file": "articles/buy.en.html",
+    "fields": {
+      "type": 5,
+      "name": "Buy",
+      "language": "en",
+      "location": "/en/buy",
+      "navigation": true,
+      "ordinal": 2,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Property for Sale in Mallorca: South West Coast",
+      "description": "Property for sale in Mallorca: villas, apartments, townhouses and plots across the south-west coast, from a family-run agency since 1985.",
+      "contentId": "56c74bcd074769c81b213a22d8a51cc8"
+    }
+  },
+  "buy.es": {
+    "id": "ea839a67daec4e6ddd5c3a248fb3bf4b",
+    "file": "articles/buy.es.html",
+    "fields": {
+      "type": 5,
+      "name": "Comprar",
+      "language": "es",
+      "location": "/es/comprar",
+      "navigation": true,
+      "ordinal": 2,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Propiedades en venta en Mallorca: costa suroeste",
+      "description": "Propiedades en venta en Mallorca: villas, apartamentos, casas y parcelas en la costa suroeste, de una inmobiliaria familiar desde 1985.",
+      "contentId": "56c74bcd074769c81b213a22d8a51cc8"
+    }
+  },
+  "buy.fr": {
+    "id": "00c6f0cbd6c4bbeb639d3a248ffe7bbf",
+    "file": "articles/buy.fr.html",
+    "fields": {
+      "type": 5,
+      "name": "Acheter",
+      "language": "fr",
+      "location": "/fr/acheter",
+      "navigation": true,
+      "ordinal": 2,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Biens à vendre à Majorque : côte sud-ouest",
+      "description": "Biens à vendre à Majorque : villas, appartements, maisons et terrains sur la côte sud-ouest, par une agence familiale depuis 1985.",
+      "contentId": "56c74bcd074769c81b213a22d8a51cc8"
+    }
+  },
+  "buy.ru": {
+    "id": "169f6111ad8ed0bf02313a2490e54649",
+    "file": "articles/buy.ru.html",
+    "fields": {
+      "type": 5,
+      "name": "Купить",
+      "language": "ru",
+      "location": "/ru/kupit",
+      "navigation": true,
+      "ordinal": 2,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Недвижимость на продажу на Майорке: юго-запад",
+      "description": "Недвижимость на продажу на Майорке: виллы, апартаменты, дома и участки на юго-западном побережье от семейного агентства с 1985 года.",
+      "contentId": "56c74bcd074769c81b213a22d8a51cc8"
+    }
+  },
+  "buy.sv": {
+    "id": "a967d1e9cdff950163233a2543623cd1",
+    "file": "articles/buy.sv.html",
+    "fields": {
+      "type": 5,
+      "name": "Köpa",
+      "language": "sv",
+      "location": "/sv/kopa",
+      "navigation": true,
+      "ordinal": 2,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Bostäder till salu på Mallorca: sydvästkusten",
+      "description": "Bostäder till salu på Mallorca: villor, lägenheter, radhus och tomter längs sydvästkusten, från en familjeägd fastighetsbyrå sedan 1985.",
+      "contentId": "56c74bcd074769c81b213a22d8a51cc8"
+    }
+  },
+  "rent.de": {
+    "id": "de9e41c434ca7e9eb9a83a248ffe5a09",
+    "file": "articles/rent.de.html",
+    "fields": {
+      "type": 5,
+      "name": "Mieten",
+      "language": "de",
+      "location": "/de/mieten",
+      "navigation": true,
+      "ordinal": 4,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Langzeitmiete auf Mallorca: Südwestküste",
+      "description": "Langzeitmiete auf Mallorca: Villen und Apartments an der Südwestküste, vom Familienmakler in Santa Ponsa und Portals Nous seit 1985.",
+      "contentId": "a46ac4042d79d4a65bbf3a22d8a5d9af"
+    }
+  },
+  "rent.en": {
+    "id": "a46ac4042d79d4a65bbf3a22d8a5d9af",
+    "file": "articles/rent.en.html",
+    "fields": {
+      "type": 5,
+      "name": "Rent",
+      "language": "en",
+      "location": "/en/rent",
+      "navigation": true,
+      "ordinal": 4,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Long-Term Rentals in Mallorca: South West Coast",
+      "description": "Long-term rentals in Mallorca: villas and apartments to rent on the south-west coast, from a family-run agency in Santa Ponsa and Portals Nous since 1985.",
+      "contentId": "a46ac4042d79d4a65bbf3a22d8a5d9af"
+    }
+  },
+  "rent.es": {
+    "id": "e9b768dda8eab0116d553a248fb3c052",
+    "file": "articles/rent.es.html",
+    "fields": {
+      "type": 5,
+      "name": "Alquilar",
+      "language": "es",
+      "location": "/es/alquilar",
+      "navigation": true,
+      "ordinal": 4,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Alquiler de larga duración en Mallorca",
+      "description": "Alquiler de larga duración en Mallorca: villas y apartamentos en la costa suroeste, de una inmobiliaria familiar en Santa Ponsa y Portals Nous desde 1985.",
+      "contentId": "a46ac4042d79d4a65bbf3a22d8a5d9af"
+    }
+  },
+  "rent.fr": {
+    "id": "03544f1bb3b57f9f4a2a3a248ffe7c97",
+    "file": "articles/rent.fr.html",
+    "fields": {
+      "type": 5,
+      "name": "Louer",
+      "language": "fr",
+      "location": "/fr/louer",
+      "navigation": true,
+      "ordinal": 4,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Locations à l'année à Majorque : côte sud-ouest",
+      "description": "Locations à l'année à Majorque : villas et appartements sur la côte sud-ouest, par une agence familiale à Santa Ponsa et Portals Nous depuis 1985.",
+      "contentId": "a46ac4042d79d4a65bbf3a22d8a5d9af"
+    }
+  },
+  "rent.ru": {
+    "id": "593d63666a8a08ddc9cc3a2490e54a00",
+    "file": "articles/rent.ru.html",
+    "fields": {
+      "type": 5,
+      "name": "Аренда",
+      "language": "ru",
+      "location": "/ru/arenda",
+      "navigation": true,
+      "ordinal": 4,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Долгосрочная аренда на Майорке: юго-запад",
+      "description": "Долгосрочная аренда на Майорке: виллы и апартаменты на юго-западном побережье от семейного агентства в Санта-Понсе и Порталс-Ноус с 1985 года.",
+      "contentId": "a46ac4042d79d4a65bbf3a22d8a5d9af"
+    }
+  },
+  "rent.sv": {
+    "id": "a8baf48b418b2e2f005b3a2543623ef0",
+    "file": "articles/rent.sv.html",
+    "fields": {
+      "type": 5,
+      "name": "Hyra",
+      "language": "sv",
+      "location": "/sv/hyra",
+      "navigation": true,
+      "ordinal": 4,
+      "parentId": null,
+      "robots": true,
+      "publish": true,
+      "title": "Långtidsuthyrning på Mallorca: sydvästkusten",
+      "description": "Långtidsuthyrning på Mallorca: villor och lägenheter att hyra på sydvästkusten, från en familjeägd mäklarbyrå i Santa Ponsa och Portals Nous sedan 1985.",
+      "contentId": "a46ac4042d79d4a65bbf3a22d8a5d9af"
+    }
   }
 }
