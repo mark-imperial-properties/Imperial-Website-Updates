@@ -66,6 +66,11 @@
                     <label for="wsFilterType">Bostadstyp</label>
                     <select id="wsFilterType"><option value="">Alla bostadstyper</option></select>
                 </div>
+                <div class="wsFiltersField">
+                    <label for="wsFilterRef">Referensnummer</label>
+                    <input type="text" id="wsFilterRef" class="wsFiltersInput" placeholder="t.ex. IP2-10886" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-describedby="wsFilterRefHint">
+                    <p class="wsFiltersHint" id="wsFilterRefHint">Visar bara den bostaden, oavsett övriga filter.</p>
+                </div>
             </div>
             <div class="rwModalFooter">
                 <button type="button" class="wsBtnIp wsBtnIpOutlineDark" id="wsFiltersClear">Rensa</button>
@@ -79,7 +84,7 @@
         var dlg = document.getElementById("wsFiltersModal"), btn = document.getElementById("wsFiltersBtn");
         if (!dlg || !btn) return;
         var $ = function (id) { return document.getElementById(id); };
-        var area = $("wsFilterArea"), pmin = $("wsFilterPriceMin"), pmax = $("wsFilterPriceMax"), type = $("wsFilterType");
+        var area = $("wsFilterArea"), pmin = $("wsFilterPriceMin"), pmax = $("wsFilterPriceMax"), type = $("wsFilterType"), ref = $("wsFilterRef");
         var listingType = dlg.dataset.wsListingType === "2" ? 2 : 1, rent = listingType === 2;
         var lang = document.documentElement.lang || "en";
         var LEVEL_KEYS = { 64: "municipality", 128: "zone", 256: "locality", 512: "sublocality", 1024: "neighborhood" };
@@ -95,8 +100,10 @@
         var budget = (query.get("budget") || "").split("-");
         var currentMin = parseInt(budget[0], 10) || 0, currentMax = parseInt(budget[1], 10) || 0;
         var currentTypes = query.getAll("type").sort();
+        var currentRef = (query.get("reference") || "").trim();
+        ref.value = currentRef;
 
-        var active = (currentLocations.length ? 1 : 0) + (currentMin || currentMax ? 1 : 0) + (currentTypes.length ? 1 : 0);
+        var active = (currentLocations.length ? 1 : 0) + (currentMin || currentMax ? 1 : 0) + (currentTypes.length ? 1 : 0) + (currentRef ? 1 : 0);
         if (active) { btn.textContent = "Filter (" + active + ")"; btn.classList.add("wsIsActive"); }
 
         /* Price */
@@ -189,13 +196,16 @@
 
         /* Clear resets the panel only; nothing reloads until "Show results" */
         $("wsFiltersClear").addEventListener("click", function () {
-            area.value = ""; pmin.value = "0"; pmax.value = "0"; type.value = "";
+            area.value = ""; pmin.value = "0"; pmax.value = "0"; type.value = ""; ref.value = "";
         });
 
         $("wsFiltersApply").addEventListener("click", function () {
+            /* A reference number finds that one property: search by it alone */
+            var r = ref.value.replace(/\s+/g, "");
+            if (r) { location.href = location.pathname + "?reference=" + encodeURIComponent(r); return; }
             var p = new URLSearchParams();
             query.forEach(function (v, k) {
-                if (LOCATION_KEYS.indexOf(k) < 0 && k !== "budget" && k !== "type" && k !== "offset") p.append(k, v);
+                if (LOCATION_KEYS.indexOf(k) < 0 && k !== "budget" && k !== "type" && k !== "offset" && k !== "reference") p.append(k, v);
             });
             if (area.value === "__keep") currentLocations.forEach(function (l) { p.append(l.key, l.id); });
             else if (area.value) { var a = area.value.split(":"); p.append(a[0], a[1]); }
@@ -207,6 +217,8 @@
             var s = p.toString();
             location.href = location.pathname + (s ? "?" + s : "");
         });
+
+        ref.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("wsFiltersApply").click(); } });
 
         /* Aimée first: her example questions type out beside the button (the same list her launcher uses).
            Ask Aimée, or a tap on the question, closes the panel and opens her chat with that question ready to send. */

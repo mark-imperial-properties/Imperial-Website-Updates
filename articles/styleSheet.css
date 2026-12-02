@@ -2722,6 +2722,23 @@ dialog.rwModal.wsFiltersModal { --rwModalWidth: 480px; --rwModalRadius: 6px; }
     cursor: pointer;
 }
 .wsFiltersModal select:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
+.wsFiltersModal .wsFiltersInput {
+    width: 100%;
+    min-width: 0;
+    font-family: var(--sans);
+    font-size: var(--t-base);
+    color: var(--dark2);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    min-height: 2.9rem;
+    line-height: 1.4;
+    padding: .65rem .85rem;
+    text-transform: uppercase;
+}
+.wsFiltersModal .wsFiltersInput::placeholder { color: var(--muted); text-transform: none; }
+.wsFiltersModal .wsFiltersInput:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
+.wsFiltersHint { margin: 0; font-family: var(--sans); font-size: var(--t-sm); color: var(--muted); }
 .wsFiltersModal .rwModalFooter { justify-content: space-between; }
 
 /* Phones: the panel is a bottom sheet with a grab handle */
