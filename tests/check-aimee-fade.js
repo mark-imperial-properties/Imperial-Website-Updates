@@ -11,8 +11,9 @@ require('fs').mkdirSync(require('path').join(__dirname, 'screenshots'), { recurs
     await p.goto('https://www.imperial-properties.com/en/IP2-10488-villa-port-d-andratx-andratx-00D079', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
     if (!LIVE) await p.addStyleTag({ content: css });
     await p.evaluate(() => { document.querySelectorAll('#rwConsentModal').forEach(m => { try { m.close(); } catch {} m.remove(); }); });
+    await p.waitForSelector('#aimee-launcher', { timeout: 30000 }).catch(() => {});
     await p.waitForTimeout(2000);
-    const vis = () => p.evaluate(() => getComputedStyle(document.getElementById('aimee-launcher')).visibility);
+    const vis = () => p.evaluate(() => ['aimee-launcher', 'aimee-ps-pill'].map(id => document.getElementById(id)).filter(Boolean).map(e => e.id.replace('aimee-', '') + ':' + getComputedStyle(e).visibility).join(' '));
     const res = {};
     res.top = await vis();
     await p.evaluate(() => window.scrollTo(0, document.querySelector('.rwIntro').getBoundingClientRect().top + scrollY + 60)); await p.waitForTimeout(600);

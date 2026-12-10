@@ -3,7 +3,9 @@
 .wsBrochureCard{display:flex;flex-direction:column;align-items:flex-start}
 .wsBrochureCover{display:block;width:100%;aspect-ratio:811/1147;overflow:hidden;background:var(--warm);box-shadow:0 2px 6px rgba(26,24,21,.08),0 14px 34px rgba(26,24,21,.14);transition:transform .35s ease,box-shadow .35s ease}
 .wsBrochureCover img{display:block;width:100%;height:100%;object-fit:cover}
-.wsBrochureCover:hover,.wsBrochureCover:focus-visible{transform:translateY(-6px);box-shadow:0 4px 10px rgba(26,24,21,.1),0 22px 44px rgba(26,24,21,.2)}
+.wsBrochureCover:active{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.wsBrochureCover{transition:none}}
+.wsBrochureCover:hover,.wsBrochureCover:focus-visible{transform:translateY(-2px);box-shadow:0 4px 10px rgba(26,24,21,.1),0 22px 44px rgba(26,24,21,.2)}
 .wsBrochureWhere{margin-top:1.5rem;font-family:var(--label);font-size:var(--t-xs);font-weight:500;letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--gold2)}
 .wsBrochureCard h2{margin:.5rem 0 .4rem;font-family:var(--serif);font-size:var(--t-xl);font-weight:400;line-height:1.2}
 .wsBrochureCard h2 a{color:var(--dark);text-decoration:none}

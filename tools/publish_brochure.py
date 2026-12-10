@@ -4,7 +4,7 @@
 
 Takes brochures/<ref>.html (the book built by flipbook/, copied there), and:
   1. splits it into a page of about 100,000 characters plus photo and font files
-     (a website article holds at most about 256,000 characters);
+     (a website article holds at most 256,000 bytes of UTF-8);
   2. uploads to the CDN the files that are not there yet (their names carry a hash
      of their content, so a changed photo gets a new name);
   3. uploads the card cover brochures/covers/brochure-<ref>-cover.jpg if it is missing
@@ -41,8 +41,9 @@ def main(ref):
     cdn = f"https://media.realtyware.net/origins/{origin}/documents"
 
     result = split(src, ref, cdn)
-    if result["page_chars"] > 250000:
-        sys.exit(f"page is {result['page_chars']} characters, over the article limit")
+    size = len(open(os.path.join("build", ref, "page.html"), encoding="utf-8").read().encode("utf-8"))
+    if size > 256000:
+        sys.exit(f"page is {size} bytes, over the 256,000-byte article limit")
 
     on_cdn = {d["name"] for d in api(manifest, "GET", "websites/documents", website=False)["data"]}
     uploads = [(os.path.join("build", ref, "files", n), n) for n in result["files"]]
@@ -81,7 +82,8 @@ def main(ref):
     manifest[key] = {"id": aid, "file": f"build/{ref}/page.html", "source": src,
                      "fields": {"type": 26, "name": name, "location": location, "publish": True}}
     json.dump(manifest, open("articles.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-    print(f"live: https://www.imperial-properties.com{location}")
+    urllib.request.urlopen(f"https://{manifest['_api']['host']}/api/rBuLv1i7tYXQhjnubfpaFg", timeout=60).read()
+    print(f"website cache reloaded\nlive: https://{manifest['_api']['host']}{location}")
 
 
 if __name__ == "__main__":

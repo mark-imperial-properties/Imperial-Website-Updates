@@ -12,6 +12,10 @@ Before an update, the live article is compared with the version committed to Git
 if someone changed it on the website since, the update stops, so their edit is never lost.
 Pull it, look at the difference, and commit before trying again.
 Brochure pages (type 26) are published with tools/publish_brochure.py instead.
+
+An article body holds at most 256,000 bytes in UTF-8 (accented and Cyrillic letters take
+2 bytes each); a larger body is refused before anything is sent. After publishing, the
+website's cache is reloaded so menu, settings and style sheet changes show at once.
 """
 import json, os, subprocess, sys, urllib.request
 
@@ -23,6 +27,14 @@ def call(api, method, path, body=None):
                                  headers={"Content-Type": "application/json", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as res:
         return json.loads(res.read() or "null")
+
+
+LIMIT = 256000  # bytes of UTF-8 in an article body
+
+
+def refresh_cache(api):
+    """Reload the website's cached settings, menu, special pages and style sheet."""
+    urllib.request.urlopen(f"https://{api['host']}/api/rBuLv1i7tYXQhjnubfpaFg", timeout=60).read()
 
 
 def committed(path):
@@ -42,6 +54,8 @@ def main(action, *keys):
             print(f"pulled {key} -> {path}")
             continue
         body = open(path, encoding="utf-8", newline="").read()
+        if len(body.encode("utf-8")) > LIMIT:
+            sys.exit(f"{key}: {len(body.encode('utf-8'))} bytes, over the {LIMIT}-byte article limit")
         fields = {k: v for k, v in entry["fields"].items() if v not in (None, "")}
         if action == "create":
             entry["id"] = call(api, "POST", "articles", {**fields, "body": body})["data"]
@@ -57,6 +71,9 @@ def main(action, *keys):
             print(f"updated {key}")
         else:
             sys.exit("action must be update, create or pull")
+    if action in ("update", "create"):
+        refresh_cache(api)
+        print("website cache reloaded")
 
 
 if __name__ == "__main__":

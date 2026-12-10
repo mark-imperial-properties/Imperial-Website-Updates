@@ -2,7 +2,8 @@
   "_api": {
     "origin": "44840e1891b9509a52c739e68c104369",
     "website": "66197cc090c64950e0663a22d87be349",
-    "note": "The session id is private: give it in the chat, never commit it."
+    "note": "The session id is private: give it in the chat, never commit it.",
+    "host": "www.imperial-properties.com"
   },
   "styleSheet": {
     "id": "8a7fc6482b0c63d616e03a22d8a81af5",
@@ -87,7 +88,7 @@
       "name": "Folletos",
       "location": "/es/folletos",
       "parentId": "ea839a67daec4e6ddd5c3a248fb3bf4b",
-      "title": "Folletos de propiedades: viviendas exclusivas en el suroeste de Mallorca",
+      "title": "Folletos de propiedades en el suroeste de Mallorca",
       "description": "Hojee nuestros folletos de viviendas exclusivas seleccionadas en el suroeste de Mallorca, con fotografías, superficies, la ubicación y recorridos 3D."
     }
   },
@@ -105,7 +106,7 @@
       "name": "Broschüren",
       "location": "/de/broschueren",
       "parentId": "39c9dd50d5a3b90e11f83a248ffe57eb",
-      "title": "Immobilien-Broschüren: Exklusive Immobilien im Südwesten Mallorcas",
+      "title": "Immobilien-Broschüren für den Südwesten Mallorcas",
       "description": "Blättern Sie durch unsere Broschüren zu ausgewählten exklusiven Immobilien im Südwesten Mallorcas, mit Fotos, Flächenangaben, der Lage und 3D-Rundgängen."
     }
   },
@@ -123,8 +124,8 @@
       "name": "Brochures",
       "location": "/fr/brochures",
       "parentId": "00c6f0cbd6c4bbeb639d3a248ffe7bbf",
-      "title": "Brochures immobilières : biens d'exception dans le sud-ouest de Majorque",
-      "description": "Feuilletez nos brochures consacrées à une sélection de biens d'exception dans le sud-ouest de Majorque, avec photos, surfaces, emplacement et visites virtuelles en 3D."
+      "title": "Brochures immobilières : sud-ouest de Majorque",
+      "description": "Feuilletez nos brochures de biens d'exception dans le sud-ouest de Majorque : photos, surfaces, emplacement et visites virtuelles en 3D."
     }
   },
   "brochures.ru": {
@@ -141,7 +142,7 @@
       "name": "Брошюры",
       "location": "/ru/broshyury",
       "parentId": "169f6111ad8ed0bf02313a2490e54649",
-      "title": "Брошюры объектов: эксклюзивная недвижимость на юго-западе Майорки",
+      "title": "Брошюры объектов на юго-западе Майорки",
       "description": "Листайте наши брошюры избранной эксклюзивной недвижимости на юго-западе Майорки: фотографии, площади, расположение и 3D-туры."
     }
   },
