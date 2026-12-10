@@ -3,7 +3,7 @@
     python3 tools/brochures_pages.py
 
 Writes articles/brochures.<lang>.html. To add a brochure, add it to BROCHURES and its
-wording to each language in TEXT, then publish the five pages.
+wording to each language in TEXT, then publish the six pages.
 """
 import json
 import re
@@ -66,6 +66,17 @@ TEXT = {
             "ip2-10337": ("Порт-д'Андрач", "Три виллы над Порт-д'Андрачем", "IP2-10337 · Двенадцать спален · 3 899 м²"),
             "ip2-10322": ("Соль-де-Майорка · Кальвия", "Вилла на первой линии моря", "IP2-10322 · Пять спален · Прямой выход к морю"),
             "ip2-10886": ("Нова Санта-Понса", "Апартаменты с садом", "IP2-10886 · Две спальни · Собственный сад")}},
+    "sv": {
+        "button": "Broschyr",
+        "crumbLabel": "Brödsmulor", "home": "Hem", "buy": "Köpa", "buyPath": "/sv/kopa", "current": "Broschyrer",
+        "eyebrow": "Exklusiva bostäder · Sydvästra Mallorca", "h1": "Bostadsbroschyrer",
+        "lede": "Bläddra i våra broschyrer för utvalda bostäder, med fotografier, boytor, läge och en 3D-visning när vi har en. Varje broschyr öppnas i helskärm och fungerar på mobil, surfplatta och dator, och du kan skriva ut den eller spara den som PDF.",
+        "open": "Öppna broschyren", "view": "Se bostaden", "alt": "Broschyromslag: {}", "altLowercase": True,
+        "cards": {
+            "ip9-10184": ("Nova Santa Ponsa", "Nybyggd villa med havsutsikt", "IP9-10184 · Fyra sovrum · 536 m² · Infinitypool"),
+            "ip2-10337": ("Port d'Andratx", "Tre villor ovanför Port Andratx", "IP2-10337 · Tolv sovrum · 3\u00a0899 m²"),
+            "ip2-10322": ("Sol de Mallorca · Calvià", "Villa i första läge", "IP2-10322 · Fem sovrum · Direkt tillgång till havet"),
+            "ip2-10886": ("Nova Santa Ponsa", "Lägenhet med trädgård", "IP2-10886 · Två sovrum · Egen trädgård")}},
 }
 
 
@@ -81,6 +92,8 @@ def page(lang):
         place = where.split(" · ")[0]
         letters = lambda s: re.sub(r"\W", "", s).lower()
         described = title if letters(place)[-6:] in letters(title) else f"{title}, {place}"
+        if t.get("altLowercase"):  # Swedish: lower case after the colon in "Broschyromslag: …"
+            described = described[:1].lower() + described[1:]
         href = brochure_href(b["ref"], lang)
         cards.append(f"""      <article class="wsBrochureCard">
         <a class="wsBrochureCover" href="{href}" target="_blank" rel="noopener">

@@ -556,5 +556,23 @@
       "location": "/brochures/ru/ip2-10886.html",
       "publish": true
     }
+  },
+  "brochures.sv": {
+    "id": "119764f4e79848d9bd343a254362567c",
+    "file": "articles/brochures.sv.html",
+    "fields": {
+      "type": 5,
+      "name": "Broschyrer",
+      "language": "sv",
+      "location": "/sv/broschyrer",
+      "navigation": true,
+      "ordinal": 5,
+      "parentId": "a967d1e9cdff950163233a2543623cd1",
+      "robots": true,
+      "publish": true,
+      "title": "Bostadsbroschyrer: exklusiva hem i sydvästra Mallorca",
+      "description": "Bläddra i våra broschyrer för utvalda exklusiva bostäder i sydvästra Mallorca, med fotografier, boytor, läge och 3D-visningar.",
+      "contentId": "3bb83a836e8ef7e3b8323a252fdc565a"
+    }
   }
 }
