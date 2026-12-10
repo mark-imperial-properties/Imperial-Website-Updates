@@ -1,6 +1,6 @@
 """Split a self-contained brochure (flipbook) into a small page plus files for the CDN.
 
-    python3 tools/split_brochure.py brochures/ip2-10886.html ip2-10886 <cdn base url>
+    python3 tools/split_brochure.py brochures/ip2-10886.html ip2-10886 <cdn base url> [output folder]
 
 A website article body is limited to about 256,000 characters, so the embedded photos and
 fonts move out of the page:
@@ -15,9 +15,9 @@ import base64, hashlib, json, os, re, sys
 EXT = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png", "image/gif": "gif"}
 
 
-def main(src, ref, cdn):
+def main(src, ref, cdn, outdir=None):
     page = open(src, encoding="utf-8").read()
-    out = os.path.join("build", ref)
+    out = outdir or os.path.join("build", ref)
     files = os.path.join(out, "files")
     os.makedirs(files, exist_ok=True)
     names = {}
