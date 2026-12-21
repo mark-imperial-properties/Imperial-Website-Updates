@@ -3,6 +3,8 @@
 This repository is where Mark (Imperial Properties, Mallorca) makes property brochures and publishes them, and changes www.imperial-properties.com. The website runs on the RealtyWare agency website engine; it is changed through the RealtyWare Websites API, one article at a time. `README.md` describes what is on the site and where; `articles.json` lists every article this repository manages (id, file, fields).
 
 - **Reference: Gerrit's guide "RealtyWare Agency Website"**, https://claude.ai/artifact/9p66pVHCkBU5EPDcLkpZcv (a Claude Docs document: read it with the docs tools). It covers the API, every article type and field, merge fields, property search keys, engine hooks, contact forms, the blog, files and search engines. Read the parts you need before changing something new; where it and this file differ, ask.
+- **Reference: Gerrit's "RealtyWare API guide"**, https://claude.ai/artifact/RbXxQnnGdajVok6YbmPRH3 (shared from RealtyWare; sessions here may not be able to open it: ask Mark to paste it). It covers every API call: websites, articles, AI blog writing, properties, contacts, exports, templates. Start a session with `GET session/settings`, which lists the API user's permissions per area. The templates part is summarised in `docs/realtyware-templates.md`.
+- Email templates (the agency's RealtyWare emails): follow `docs/realtyware-templates.md`; copies are in `templates/`, earlier versions in `backups/`.
 - New brochure, or a change to one: use the **`/brochure`** skill (`.claude/skills/brochure/SKILL.md`). It covers making the book with `flipbook/` and publishing it.
 - Other website changes: edit the article's file under `articles/`, check it in a browser, publish with `publish.py`.
 
