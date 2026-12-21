@@ -1,0 +1,14 @@
+{
+  "en.sales": "New listing: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "en.rentals": "New rental: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "es.sales": "Nueva propiedad: [Property.Type] en [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "es.rentals": "Nuevo alquiler: [Property.Type] en [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "de.sales": "Neues Objekt: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "de.rentals": "Neu zur Miete: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "fr.sales": "Nouveau bien : [Property.Type] à [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "fr.rentals": "Nouvelle location : [Property.Type] à [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "ru.sales": "Новый объект: [Property.Type], [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "ru.rentals": "Новая аренда: [Property.Type], [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "sv.sales": "Ny bostad: [Property.Type] i [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
+  "sv.rentals": "Ny att hyra: [Property.Type] i [Property.Locality], [Property.Price.EUR] · [Property.Reference]"
+}
