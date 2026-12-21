@@ -127,7 +127,7 @@ def body(lang, kind):
                         for n, c in zip(["+34 971 692 434", "+44 208 089 7182", "+46 812 400 455", "+1 646 980 4180"], t["phones"]))
     social = '<td style="padding:0 2px;color:#9aa3ad;">&middot;</td>'.join(
         f'<td style="padding:0 5px;"><a href="{u}" target="_blank" style="color:#f4f4f0;{G}font-size:12px;text-decoration:none;letter-spacing:0.5px;">{n}</a></td>' for n, u in SOCIAL)
-    return f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f0;" bgcolor="#f4f4f0">
+    return f"""<table lang="{lang}" dir="ltr" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f0;" bgcolor="#f4f4f0">
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;" bgcolor="#ffffff">
 
