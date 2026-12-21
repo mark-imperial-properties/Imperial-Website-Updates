@@ -575,5 +575,101 @@
       "description": "Bläddra i våra broschyrer för utvalda exklusiva bostäder i sydvästra Mallorca, med fotografier, boytor, läge och 3D-visningar.",
       "contentId": "3bb83a836e8ef7e3b8323a252fdc565a"
     }
+  },
+  "notFound.en": {
+    "id": "bf7ee3a1505630e53d173a25aa7cd762",
+    "file": "articles/notFound.en.html",
+    "fields": {
+      "type": 11,
+      "name": "Page not found",
+      "language": "en",
+      "location": "/en/page-not-found",
+      "title": "Page not found | Imperial Properties Mallorca",
+      "description": "The page you were looking for has moved or no longer exists. Find properties for sale and to rent in South West Mallorca, or contact us.",
+      "robots": false,
+      "navigation": false,
+      "publish": true,
+      "contentId": "6ecb3d82533824bf7ccd3a25aa7cd762"
+    }
+  },
+  "notFound.es": {
+    "id": "95e2f8a568d4ec0560de3a25aa7c6e67",
+    "file": "articles/notFound.es.html",
+    "fields": {
+      "type": 11,
+      "name": "Página no encontrada",
+      "language": "es",
+      "location": "/es/pagina-no-encontrada",
+      "title": "Página no encontrada | Imperial Properties Mallorca",
+      "description": "La página que busca ha cambiado o ya no existe. Encuentre propiedades en venta y en alquiler en el suroeste de Mallorca, o contáctenos.",
+      "robots": false,
+      "navigation": false,
+      "publish": true,
+      "contentId": "6ecb3d82533824bf7ccd3a25aa7cd762"
+    }
+  },
+  "notFound.de": {
+    "id": "fa3cb33e262e4bd9e7933a25aa7c6f59",
+    "file": "articles/notFound.de.html",
+    "fields": {
+      "type": 11,
+      "name": "Seite nicht gefunden",
+      "language": "de",
+      "location": "/de/seite-nicht-gefunden",
+      "title": "Seite nicht gefunden | Imperial Properties Mallorca",
+      "description": "Die gesuchte Seite ist umgezogen oder existiert nicht mehr. Finden Sie Immobilien zum Kauf und zur Miete im Südwesten Mallorcas.",
+      "robots": false,
+      "navigation": false,
+      "publish": true,
+      "contentId": "6ecb3d82533824bf7ccd3a25aa7cd762"
+    }
+  },
+  "notFound.fr": {
+    "id": "57f13b08c44c2647a3333a25aa7c703e",
+    "file": "articles/notFound.fr.html",
+    "fields": {
+      "type": 11,
+      "name": "Page introuvable",
+      "language": "fr",
+      "location": "/fr/page-introuvable",
+      "title": "Page introuvable | Imperial Properties Majorque",
+      "description": "La page que vous cherchez a été déplacée ou n'existe plus. Trouvez des biens à vendre et à louer dans le sud-ouest de Majorque.",
+      "robots": false,
+      "navigation": false,
+      "publish": true,
+      "contentId": "6ecb3d82533824bf7ccd3a25aa7cd762"
+    }
+  },
+  "notFound.ru": {
+    "id": "2546682a9c57c7092f303a25aa7c711b",
+    "file": "articles/notFound.ru.html",
+    "fields": {
+      "type": 11,
+      "name": "Страница не найдена",
+      "language": "ru",
+      "location": "/ru/stranitsa-ne-naidena",
+      "title": "Страница не найдена | Imperial Properties Майорка",
+      "description": "Страница, которую вы ищете, перемещена или больше не существует. Недвижимость на продажу и в аренду на юго-западе Майорки.",
+      "robots": false,
+      "navigation": false,
+      "publish": true,
+      "contentId": "6ecb3d82533824bf7ccd3a25aa7cd762"
+    }
+  },
+  "notFound.sv": {
+    "id": "facc7134905ad57081553a25aa7c71e6",
+    "file": "articles/notFound.sv.html",
+    "fields": {
+      "type": 11,
+      "name": "Sidan hittades inte",
+      "language": "sv",
+      "location": "/sv/sidan-hittades-inte",
+      "title": "Sidan hittades inte | Imperial Properties Mallorca",
+      "description": "Sidan du letar efter har flyttats eller finns inte längre. Hitta bostäder till salu och att hyra i sydvästra Mallorca, eller kontakta oss.",
+      "robots": false,
+      "navigation": false,
+      "publish": true,
+      "contentId": "6ecb3d82533824bf7ccd3a25aa7cd762"
+    }
   }
 }
