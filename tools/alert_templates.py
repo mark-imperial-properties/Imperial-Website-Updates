@@ -9,6 +9,7 @@ The look follows the standard newsletter (4 December 2026): Georgia headings, Ar
 navy #14212e, gold #c9a86a, cream #f4f4f0, a white 600 px card and a navy footer.
 """
 import json
+from urllib.parse import quote
 
 SITE = "https://www.imperial-properties.com"
 LOGO = "https://media.realtyware.net/origins/44840e1891b9509a52c739e68c104369/documents/logo-with-abini-and-api-resized.png"
@@ -29,6 +30,7 @@ T = {
         "kicker": "New listing for you", "label": {"sales": "New listing · For sale", "rentals": "New listing · To rent"},
         "view": "View the property", "all": "See all your matching properties",
         "why": "You are receiving this because this property matches your search. If your requirements have changed, reply to this email or call us, and we will update them so you only hear about homes that suit you.",
+        "wa": "WhatsApp us about this property", "wamsg": "Hello, I would like more information about [Property.Reference]",
         "contact": "Your contact", "offices": "Our offices",
         "santa": ("Santa Ponsa", "Main office"), "portals": ("Portals Nous", "Marina office"),
         "phones": ["(Spain)", "(UK)", "(Sweden)", "(USA)"],
@@ -41,6 +43,7 @@ T = {
         "kicker": "Nueva propiedad para usted", "label": {"sales": "Nueva propiedad · En venta", "rentals": "Nueva propiedad · En alquiler"},
         "view": "Ver la propiedad", "all": "Ver todas las propiedades de su búsqueda",
         "why": "Recibe este correo porque esta propiedad coincide con su búsqueda. Si sus requisitos han cambiado, responda a este correo o llámenos y los actualizaremos, para que solo le enviemos viviendas que le encajen.",
+        "wa": "Consúltenos por WhatsApp", "wamsg": "Hola, me gustaría recibir más información sobre [Property.Reference]",
         "contact": "Su contacto", "offices": "Nuestras oficinas",
         "santa": ("Santa Ponsa", "Oficina principal"), "portals": ("Portals Nous", "Oficina del puerto"),
         "phones": ["(España)", "(Reino Unido)", "(Suecia)", "(EE. UU.)"],
@@ -53,6 +56,7 @@ T = {
         "kicker": "Ein neues Objekt für Sie", "label": {"sales": "Neues Objekt · Zum Kauf", "rentals": "Neues Objekt · Zur Miete"},
         "view": "Zur Immobilie", "all": "Alle passenden Immobilien ansehen",
         "why": "Sie erhalten diese E-Mail, weil diese Immobilie zu Ihrer Suche passt. Haben sich Ihre Wünsche geändert, antworten Sie einfach oder rufen Sie uns an; wir passen Ihre Suche an, damit Sie nur Objekte erhalten, die zu Ihnen passen.",
+        "wa": "Fragen Sie uns per WhatsApp", "wamsg": "Hallo, ich hätte gern mehr Informationen zu [Property.Reference]",
         "contact": "Ihr Ansprechpartner", "offices": "Unsere Büros",
         "santa": ("Santa Ponsa", "Hauptbüro"), "portals": ("Portals Nous", "Büro am Hafen"),
         "phones": ["(Spanien)", "(Großbritannien)", "(Schweden)", "(USA)"],
@@ -65,6 +69,7 @@ T = {
         "kicker": "Un nouveau bien pour vous", "label": {"sales": "Nouveau bien · À vendre", "rentals": "Nouveau bien · À louer"},
         "view": "Voir le bien", "all": "Voir tous les biens de votre recherche",
         "why": "Vous recevez cet e-mail parce que ce bien correspond à votre recherche. Si vos critères ont changé, répondez à cet e-mail ou appelez-nous : nous les mettrons à jour pour ne vous envoyer que des biens qui vous conviennent.",
+        "wa": "Écrivez-nous sur WhatsApp", "wamsg": "Bonjour, je souhaiterais plus d'informations sur [Property.Reference]",
         "contact": "Votre contact", "offices": "Nos agences",
         "santa": ("Santa Ponsa", "Agence principale"), "portals": ("Portals Nous", "Agence du port"),
         "phones": ["(Espagne)", "(Royaume-Uni)", "(Suède)", "(États-Unis)"],
@@ -77,6 +82,7 @@ T = {
         "kicker": "Новый объект для вас", "label": {"sales": "Новый объект · Продажа", "rentals": "Новый объект · Аренда"},
         "view": "Смотреть объект", "all": "Все объекты по вашему запросу",
         "why": "Вы получили это письмо, потому что объект соответствует вашему запросу. Если ваши требования изменились, ответьте на это письмо или позвоните нам, и мы обновим поиск, чтобы присылать только подходящие вам объекты.",
+        "wa": "Написать нам в WhatsApp", "wamsg": "Здравствуйте, пришлите, пожалуйста, больше информации об объекте [Property.Reference]",
         "contact": "Ваш контакт", "offices": "Наши офисы",
         "santa": ("Санта-Понса", "Главный офис"), "portals": ("Порталс-Ноус", "Офис у марины"),
         "phones": ["(Испания)", "(Великобритания)", "(Швеция)", "(США)"],
@@ -89,6 +95,7 @@ T = {
         "kicker": "En ny bostad för dig", "label": {"sales": "Ny bostad · Till salu", "rentals": "Ny bostad · Att hyra"},
         "view": "Se bostaden", "all": "Se alla bostäder som matchar din sökning",
         "why": "Du får det här mejlet eftersom bostaden matchar din sökning. Om dina önskemål har ändrats, svara på mejlet eller ring oss så uppdaterar vi dem, så att du bara får bostäder som passar dig.",
+        "wa": "Skriv till oss på WhatsApp", "wamsg": "Hej, jag vill gärna veta mer om [Property.Reference]",
         "contact": "Din kontakt", "offices": "Våra kontor",
         "santa": ("Santa Ponsa", "Huvudkontor"), "portals": ("Portals Nous", "Kontoret vid hamnen"),
         "phones": ["(Spanien)", "(Storbritannien)", "(Sverige)", "(USA)"],
@@ -106,6 +113,7 @@ A = "font-family:Arial,Helvetica,sans-serif;"
 def body(lang, kind):
     t = T[lang]
     url = f"[Property.Url]&amp;{UTM}"
+    wa = "https://wa.me/34971692434?text=" + quote(t["wamsg"], safe="[]")
     search = f"{SITE}{SEARCH[kind][lang]}?[Thread.PropertySearch]"
     photo = lambda field, w, alt: (f'<a href="{url}" target="_blank"><img src="[Property.{field}]" width="{w}" alt="{alt}" '
                                    f'style="display:block;width:100%;max-width:{w}px;height:auto;border:0;" /></a>')
@@ -147,6 +155,9 @@ def body(lang, kind):
 <p style="margin:0 0 22px 0;{A}font-size:14px;line-height:1.7;color:#3a3a3a;">[Property.Summary]</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td bgcolor="#c9a86a" align="center" style="background-color:#c9a86a;"><a href="{url}" target="_blank" style="display:block;padding:15px 10px;{G}font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#14212e;text-decoration:none;">{t['view']} &rarr;</a></td>
+</tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>
+<td bgcolor="#25d366" align="center" style="background-color:#25d366;"><a href="{wa}" target="_blank" style="display:block;padding:14px 10px;{G}font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#14212e;text-decoration:none;">{t['wa']}</a></td>
 </tr></table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>
 <td align="center" style="border:1px solid #14212e;"><a href="{search}" target="_blank" style="display:block;padding:13px 10px;{G}font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#14212e;text-decoration:none;">{t['all']}</a></td>
