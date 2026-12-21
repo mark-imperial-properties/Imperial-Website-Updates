@@ -36,6 +36,7 @@ T = {
         "phones": ["(Spain)", "(UK)", "(Sweden)", "(USA)"],
         "hours": "Monday to Friday 9:30–18:00 · Saturday by appointment · WhatsApp anytime",
         "unsub": "Unsubscribe from property alerts",
+        "est": "Est. 1985", "place": "Santa Ponsa, Mallorca", "reg": "Registry No.", "pn": "Portals Nous",
         "subject": {"sales": "New listing: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
                     "rentals": "New rental: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]"},
     },
@@ -49,6 +50,7 @@ T = {
         "phones": ["(España)", "(Reino Unido)", "(Suecia)", "(EE. UU.)"],
         "hours": "Lunes a viernes 9:30–18:00 · Sábados con cita previa · WhatsApp a cualquier hora",
         "unsub": "Darse de baja de las alertas",
+        "est": "Desde 1985", "place": "Santa Ponsa, Mallorca", "reg": "N.º de registro", "pn": "Portals Nous",
         "subject": {"sales": "Nueva propiedad: [Property.Type] en [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
                     "rentals": "Nuevo alquiler: [Property.Type] en [Property.Locality], [Property.Price.EUR] · [Property.Reference]"},
     },
@@ -62,6 +64,7 @@ T = {
         "phones": ["(Spanien)", "(Großbritannien)", "(Schweden)", "(USA)"],
         "hours": "Montag bis Freitag 9:30–18:00 · Samstag nach Vereinbarung · WhatsApp jederzeit",
         "unsub": "Immobilien-Benachrichtigungen abbestellen",
+        "est": "Seit 1985", "place": "Santa Ponsa, Mallorca", "reg": "Registernummer", "pn": "Portals Nous",
         "subject": {"sales": "Neues Objekt: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
                     "rentals": "Neu zur Miete: [Property.Type] in [Property.Locality], [Property.Price.EUR] · [Property.Reference]"},
     },
@@ -75,6 +78,7 @@ T = {
         "phones": ["(Espagne)", "(Royaume-Uni)", "(Suède)", "(États-Unis)"],
         "hours": "Du lundi au vendredi 9h30–18h00 · Samedi sur rendez-vous · WhatsApp à tout moment",
         "unsub": "Se désabonner des alertes",
+        "est": "Depuis 1985", "place": "Santa Ponsa, Majorque", "reg": "N° d’enregistrement", "pn": "Portals Nous",
         "subject": {"sales": "Nouveau bien : [Property.Type] à [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
                     "rentals": "Nouvelle location : [Property.Type] à [Property.Locality], [Property.Price.EUR] · [Property.Reference]"},
     },
@@ -88,6 +92,7 @@ T = {
         "phones": ["(Испания)", "(Великобритания)", "(Швеция)", "(США)"],
         "hours": "Понедельник–пятница 9:30–18:00 · Суббота по договорённости · WhatsApp в любое время",
         "unsub": "Отписаться от уведомлений",
+        "est": "С 1985 года", "place": "Санта-Понса, Майорка", "reg": "Рег. №", "pn": "Порталс-Ноус",
         "subject": {"sales": "Новый объект: [Property.Type], [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
                     "rentals": "Новая аренда: [Property.Type], [Property.Locality], [Property.Price.EUR] · [Property.Reference]"},
     },
@@ -101,6 +106,7 @@ T = {
         "phones": ["(Spanien)", "(Storbritannien)", "(Sverige)", "(USA)"],
         "hours": "Måndag–fredag 9:30–18:00 · Lördag efter överenskommelse · WhatsApp när som helst",
         "unsub": "Avsluta bostadsbevakningen",
+        "est": "Sedan 1985", "place": "Santa Ponsa, Mallorca", "reg": "Registreringsnummer", "pn": "Portals Nous",
         "subject": {"sales": "Ny bostad: [Property.Type] i [Property.Locality], [Property.Price.EUR] · [Property.Reference]",
                     "rentals": "Ny att hyra: [Property.Type] i [Property.Locality], [Property.Price.EUR] · [Property.Reference]"},
     },
@@ -200,8 +206,8 @@ Ctra. Andratx, 35<br />07181 Portals Nous, Illes Balears<br /><br />
 </td></tr>
 <tr><td align="center" style="padding:0 20px;">
 <p style="margin:0 0 8px 0;"><a href="{SITE}/{lang}" target="_blank" style="color:#f4f4f0;{G}font-size:13px;text-decoration:none;">imperial-properties.com</a></p>
-<p style="margin:0 0 4px 0;color:#888888;{G}font-size:11px;line-height:1.6;">Imperial Properties Inmobiliaria CB &nbsp;&middot;&nbsp; Est. 1985 &nbsp;&middot;&nbsp; Santa Ponsa, Mallorca</p>
-<p style="margin:0 0 4px 0;color:#9aa3ad;{G}font-size:10px;">Registry No. GOIBE724294/2024 &nbsp;&middot;&nbsp; Portals Nous: GOIBE722697/2024 &nbsp;&middot;&nbsp; ABINI &amp; API</p>
+<p style="margin:0 0 4px 0;color:#888888;{G}font-size:11px;line-height:1.6;">Imperial Properties Inmobiliaria CB &nbsp;&middot;&nbsp; {t['est']} &nbsp;&middot;&nbsp; {t['place']}</p>
+<p style="margin:0 0 4px 0;color:#9aa3ad;{G}font-size:10px;">{t['reg']} GOIBE724294/2024 &nbsp;&middot;&nbsp; {t['pn']}: GOIBE722697/2024 &nbsp;&middot;&nbsp; ABINI &amp; API</p>
 <p style="margin:0 0 20px 0;color:#9aa3ad;{G}font-size:10px;"><a href="[Agency.UnsubscribeUrl]" style="color:#9aa3ad;text-decoration:underline;">{t['unsub']}</a></p>
 </td></tr>
 </table>
