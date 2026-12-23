@@ -18,7 +18,7 @@ from urllib.parse import quote, unquote
 sys.path.insert(0, os.path.dirname(__file__))
 from brochure_list import BROCHURES
 
-FILES = {"ip9-10184": "brochures/ip9-10184.html", "ip2-10337": "brochures/ip2-10337.html",
+FILES = {"ip2-10926": "brochures/ip2-10926.html", "ip9-10184": "brochures/ip9-10184.html", "ip2-10337": "brochures/ip2-10337.html",
          "ip2-10322": "brochures/ip2-10322.html", "ip2-10886": "brochures/ip2-10886.html"}
 OUT = "build/translate"
 SITE = "https://www.imperial-properties.com"

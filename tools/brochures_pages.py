@@ -18,6 +18,7 @@ TEXT = {
         "lede": "Turn the pages of our brochures for selected homes, with photographs, floor areas, the location and a 3D tour where we have one. Each opens full screen and works on a phone, tablet or computer, and you can print it or save it as a PDF.",
         "open": "Open brochure", "view": "View the property", "alt": "Brochure cover: {}",
         "cards": {
+            "ip2-10926": ("Calvià Village", "Historic Stone House", "IP2-10926 · Four bedrooms · 224 m² · Pool"),
             "ip9-10184": ("Nova Santa Ponsa", "Newly Built Villa with Sea Views", "IP9-10184 · Four bedrooms · 536 m² · Infinity pool"),
             "ip2-10337": ("Port d'Andratx", "Three Villas Above Port Andratx", "IP2-10337 · Twelve bedrooms · 3,899 m²"),
             "ip2-10322": ("Sol de Mallorca · Calvià", "Frontline Villa", "IP2-10322 · Five bedrooms · Direct sea access"),
@@ -29,6 +30,7 @@ TEXT = {
         "lede": "Hojee nuestros folletos de propiedades seleccionadas, con fotografías, superficies, la ubicación y un recorrido 3D cuando lo hay. Cada folleto se abre a pantalla completa, funciona en el móvil, la tableta o el ordenador, y puede imprimirlo o guardarlo como PDF.",
         "open": "Abrir folleto", "view": "Ver la propiedad", "alt": "Portada del folleto: {}",
         "cards": {
+            "ip2-10926": ("Calvià pueblo", "Casa de piedra histórica", "IP2-10926 · Cuatro dormitorios · 224 m² · Piscina"),
             "ip9-10184": ("Nova Santa Ponsa", "Villa de nueva construcción con vistas al mar", "IP9-10184 · Cuatro dormitorios · 536 m² · Piscina infinita"),
             "ip2-10337": ("Port d'Andratx", "Tres villas sobre Port d'Andratx", "IP2-10337 · Doce dormitorios · 3.899 m²"),
             "ip2-10322": ("Sol de Mallorca · Calvià", "Villa en primera línea de mar", "IP2-10322 · Cinco dormitorios · Acceso directo al mar"),
@@ -40,6 +42,7 @@ TEXT = {
         "lede": "Blättern Sie durch unsere Broschüren zu ausgewählten Immobilien, mit Fotos, Flächenangaben, der Lage und einem 3D-Rundgang, wo es einen gibt. Jede Broschüre öffnet sich im Vollbild, funktioniert auf Smartphone, Tablet und Computer und lässt sich drucken oder als PDF speichern.",
         "open": "Broschüre öffnen", "view": "Zur Immobilie", "alt": "Titelseite der Broschüre: {}",
         "cards": {
+            "ip2-10926": ("Dorf Calvià", "Historisches Steinhaus", "IP2-10926 · Vier Schlafzimmer · 224 m² · Pool"),
             "ip9-10184": ("Nova Santa Ponsa", "Neubauvilla mit Meerblick", "IP9-10184 · Vier Schlafzimmer · 536 m² · Infinity-Pool"),
             "ip2-10337": ("Port d'Andratx", "Drei Villen über Port d'Andratx", "IP2-10337 · Zwölf Schlafzimmer · 3.899 m²"),
             "ip2-10322": ("Sol de Mallorca · Calvià", "Villa in erster Meereslinie", "IP2-10322 · Fünf Schlafzimmer · Direkter Zugang zum Meer"),
@@ -51,6 +54,7 @@ TEXT = {
         "lede": "Feuilletez nos brochures consacrées à une sélection de biens, avec photos, surfaces, emplacement et visite virtuelle en 3D lorsqu'elle existe. Chaque brochure s'ouvre en plein écran, fonctionne sur téléphone, tablette ou ordinateur, et peut être imprimée ou enregistrée en PDF.",
         "open": "Ouvrir la brochure", "view": "Voir le bien", "alt": "Couverture de la brochure : {}",
         "cards": {
+            "ip2-10926": ("Village de Calvià", "Maison en pierre historique", "IP2-10926 · Quatre chambres · 224 m² · Piscine"),
             "ip9-10184": ("Nova Santa Ponsa", "Villa neuve avec vue sur la mer", "IP9-10184 · Quatre chambres · 536 m² · Piscine à débordement"),
             "ip2-10337": ("Port d'Andratx", "Trois villas au-dessus de Port d'Andratx", "IP2-10337 · Douze chambres · 3 899 m²"),
             "ip2-10322": ("Sol de Mallorca · Calvià", "Villa en front de mer", "IP2-10322 · Cinq chambres · Accès direct à la mer"),
@@ -62,6 +66,7 @@ TEXT = {
         "lede": "Листайте наши брошюры избранных объектов: фотографии, площади, расположение и 3D-тур, если он есть. Каждая брошюра открывается на весь экран, работает на телефоне, планшете и компьютере, её можно распечатать или сохранить в PDF.",
         "open": "Открыть брошюру", "view": "Смотреть объект", "alt": "Обложка брошюры: {}",
         "cards": {
+            "ip2-10926": ("Деревня Кальвия", "Исторический каменный дом", "IP2-10926 · Четыре спальни · 224 м² · Бассейн"),
             "ip9-10184": ("Нова Санта-Понса", "Новая вилла с видом на море", "IP9-10184 · Четыре спальни · 536 м² · Бассейн-инфинити"),
             "ip2-10337": ("Порт-д'Андрач", "Три виллы над Порт-д'Андрачем", "IP2-10337 · Двенадцать спален · 3 899 м²"),
             "ip2-10322": ("Соль-де-Майорка · Кальвия", "Вилла на первой линии моря", "IP2-10322 · Пять спален · Прямой выход к морю"),
@@ -129,6 +134,7 @@ def property_button():
     """The body fragment that adds a Brochure button to each property page that has one."""
     links = {b["ref"].upper(): {lang: brochure_href(b["ref"], lang) for lang in TEXT} for b in BROCHURES}
     labels = {lang: TEXT[lang]["button"] for lang in TEXT}
+    labels["sv"] = "Broschyr"  # Swedish label, kept as on the live fragment
     return """<script>
 /* Property pages: a Brochure button beside WhatsApp and Call when the property has a brochure.
    Written by tools/brochures_pages.py; the row itself comes from the "Property contact buttons" fragment. */

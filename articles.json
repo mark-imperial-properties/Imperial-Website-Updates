@@ -340,5 +340,60 @@
       "location": "/brochures/ru/ip2-10886.html",
       "publish": true
     }
+  },
+  "brochure10926": {
+    "id": "0e2067bc56d8406e0a1f3a25b6e26042",
+    "file": "build/ip2-10926/page.html",
+    "source": "brochures/ip2-10926.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure · Stone House · Calvià Village · IP2-10926",
+      "location": "/brochures/ip2-10926.html",
+      "publish": true
+    }
+  },
+  "brochure10926.es": {
+    "id": "5d3a7763dcc44d1588ce3a25b6e402ec",
+    "file": "build/es/ip2-10926/page.html",
+    "source": "brochures/es/ip2-10926.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [ES] · Stone House · Calvià Village · IP2-10926",
+      "location": "/brochures/es/ip2-10926.html",
+      "publish": true
+    }
+  },
+  "brochure10926.de": {
+    "id": "c19ef951bd9fa2970b0d3a25b6e40e7f",
+    "file": "build/de/ip2-10926/page.html",
+    "source": "brochures/de/ip2-10926.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [DE] · Stone House · Calvià Village · IP2-10926",
+      "location": "/brochures/de/ip2-10926.html",
+      "publish": true
+    }
+  },
+  "brochure10926.fr": {
+    "id": "d648f52144ac4da869e33a25b6e41982",
+    "file": "build/fr/ip2-10926/page.html",
+    "source": "brochures/fr/ip2-10926.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [FR] · Stone House · Calvià Village · IP2-10926",
+      "location": "/brochures/fr/ip2-10926.html",
+      "publish": true
+    }
+  },
+  "brochure10926.ru": {
+    "id": "f9be20e04e33ba6a55453a25b6e42419",
+    "file": "build/ru/ip2-10926/page.html",
+    "source": "brochures/ru/ip2-10926.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [RU] · Stone House · Calvià Village · IP2-10926",
+      "location": "/brochures/ru/ip2-10926.html",
+      "publish": true
+    }
   }
 }
