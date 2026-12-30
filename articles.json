@@ -450,5 +450,89 @@
       "location": "/brochures/ru/ip2-10918.html",
       "publish": true
     }
+  },
+  "brochures.sv": {
+    "id": "119764f4e79848d9bd343a254362567c",
+    "file": "articles/brochures.sv.html",
+    "fields": {
+      "type": 5,
+      "language": "sv",
+      "navigation": true,
+      "ordinal": 5,
+      "robots": true,
+      "publish": true,
+      "contentId": "3bb83a836e8ef7e3b8323a252fdc565a",
+      "name": "Broschyrer",
+      "location": "/sv/broschyrer",
+      "parentId": "a967d1e9cdff950163233a2543623cd1",
+      "title": "Bostadsbroschyrer: exklusiva hem i sydvästra Mallorca",
+      "description": "Bläddra i våra broschyrer för utvalda exklusiva bostäder i sydvästra Mallorca, med fotografier, boytor, läge och 3D-visningar."
+    }
+  },
+  "brochure10918.sv": {
+    "id": "0ade35a5c4ea3a8dabab3a25d8a46ebc",
+    "file": "build/sv/ip2-10918/page.html",
+    "source": "brochures/sv/ip2-10918.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [SV] · Seafront Apartment · Port Adriano · IP2-10918",
+      "location": "/brochures/sv/ip2-10918.html",
+      "publish": true
+    }
+  },
+  "brochure10926.sv": {
+    "id": "2195dfe5bba4fac949b63a25d8a4829d",
+    "file": "build/sv/ip2-10926/page.html",
+    "source": "brochures/sv/ip2-10926.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [SV] · Stone House · Calvià Village · IP2-10926",
+      "location": "/brochures/sv/ip2-10926.html",
+      "publish": true
+    }
+  },
+  "brochure10184.sv": {
+    "id": "4991ede5dc9f027d2c1c3a25d8a491ec",
+    "file": "build/sv/ip9-10184/page.html",
+    "source": "brochures/sv/ip9-10184.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [SV] · Newly Built Villa · Nova Santa Ponsa · IP9-10184",
+      "location": "/brochures/sv/ip9-10184.html",
+      "publish": true
+    }
+  },
+  "brochure10337.sv": {
+    "id": "f6843da77526302939383a25d8a4b1c5",
+    "file": "build/sv/ip2-10337/page.html",
+    "source": "brochures/sv/ip2-10337.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [SV] · Three Villas Above Port Andratx · Port d'Andratx · IP2-10337",
+      "location": "/brochures/sv/ip2-10337.html",
+      "publish": true
+    }
+  },
+  "brochure10322.sv": {
+    "id": "e63b05f6c52da9b851fa3a25d8a4c8f3",
+    "file": "build/sv/ip2-10322/page.html",
+    "source": "brochures/sv/ip2-10322.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [SV] · Frontline Villa · Sol de Mallorca · IP2-10322",
+      "location": "/brochures/sv/ip2-10322.html",
+      "publish": true
+    }
+  },
+  "brochure10886.sv": {
+    "id": "59f169881cc02b9c1ab53a25d8a4dccb",
+    "file": "build/sv/ip2-10886/page.html",
+    "source": "brochures/sv/ip2-10886.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [SV] · Garden Apartment · Nova Santa Ponsa · IP2-10886",
+      "location": "/brochures/sv/ip2-10886.html",
+      "publish": true
+    }
   }
 }

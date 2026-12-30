@@ -71,7 +71,7 @@ To add a brochure: split it, upload its files, create the type 26 article at `/b
 
 ## Translated brochures (November 2026)
 
-Every brochure also exists in Spanish, German, French and Russian, at `/brochures/<lang>/<ref>.html` (for example `/brochures/de/ip2-10337.html`). Each language's Brochures page and each property page's Brochure button link to the brochure in the visitor's language; a brochure that is not translated yet links to the English one (`TRANSLATED` in `tools/brochure_list.py`).
+Every brochure also exists in Spanish, German, French, Russian and Swedish, at `/brochures/<lang>/<ref>.html` (for example `/brochures/de/ip2-10337.html`). The Swedish Brochures page is `/sv/broschyrer` (key `brochures.sv`), the blog index `/sv/blogg`. Each language's Brochures page and each property page's Brochure button link to the brochure in the visitor's language; a brochure that is not translated yet links to the English one (`TRANSLATED` in `tools/brochure_list.py`).
 
 ```
 python3 tools/translate_brochure.py extract      # build/translate/strings.json: every English string once, ids kept stable

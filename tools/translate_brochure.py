@@ -22,6 +22,7 @@ FILES = {"ip2-10918": "brochures/ip2-10918.html", "ip2-10926": "brochures/ip2-10
          "ip2-10322": "brochures/ip2-10322.html", "ip2-10886": "brochures/ip2-10886.html"}
 OUT = "build/translate"
 SITE = "https://www.imperial-properties.com"
+BLOG = {"sv": "blogg"}  # the blog index is /sv/blogg, not /sv/blog
 
 # Display words inside the script. Each is (English as written in the script, what to look for).
 SCRIPT_UI = ["Cover", "Back", "Property film (muted preview)", "3D tour", "Property film", "Close",
@@ -119,7 +120,7 @@ def apply(lang, only=None):
                              lambda a: a.group(1) + quote(by_en.get(unquote(a.group(2)), unquote(a.group(2))), safe="") + '"', tok)
                 # the listing's page in this language
                 tok = re.sub(rf'href="{re.escape(SITE)}/en/IP[^"]*"', f'href="{SITE}{brochure["property"][lang]}"', tok)
-                tok = tok.replace(f'href="{SITE}/en/blog/"', f'href="{SITE}/{lang}/blog/"')
+                tok = tok.replace(f'href="{SITE}/en/blog/"', f'href="{SITE}/{lang}/{BLOG.get(lang, "blog")}"')
                 if tok.startswith("<html"):
                     tok = tok.replace('lang="en"', f'lang="{lang}"', 1)
             else:
