@@ -13,7 +13,7 @@ import json, os, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 from brochure_list import BROCHURES, CDN
 
-NAMES = {"ip2-10926": "Stone House · Calvià Village · IP2-10926", "ip9-10184": "Newly Built Villa · Nova Santa Ponsa · IP9-10184", "ip2-10337": "Three Villas Above Port Andratx · Port d'Andratx · IP2-10337",
+NAMES = {"ip2-10918": "Seafront Apartment · Port Adriano · IP2-10918", "ip2-10926": "Stone House · Calvià Village · IP2-10926", "ip9-10184": "Newly Built Villa · Nova Santa Ponsa · IP9-10184", "ip2-10337": "Three Villas Above Port Andratx · Port d'Andratx · IP2-10337",
          "ip2-10322": "Frontline Villa · Sol de Mallorca · IP2-10322", "ip2-10886": "Garden Apartment · Nova Santa Ponsa · IP2-10886"}
 
 lang, action = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "update")

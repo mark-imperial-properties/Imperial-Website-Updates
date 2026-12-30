@@ -42,6 +42,7 @@ The five pages share the English page's contentId, so each lists the others as l
 
 | Brochure | Page | Article id |
 |---|---|---|
+| IP2-10918 Seafront Apartment, Port Adriano (El Toro) | [/brochures/ip2-10918.html](https://www.imperial-properties.com/brochures/ip2-10918.html) | `4568a55b532d9f871d983a25d8953abc` |
 | IP2-10926 Stone House, Calvià Village | [/brochures/ip2-10926.html](https://www.imperial-properties.com/brochures/ip2-10926.html) | `0e2067bc56d8406e0a1f3a25b6e26042` |
 | IP9-10184 Newly Built Villa, Nova Santa Ponsa | [/brochures/ip9-10184.html](https://www.imperial-properties.com/brochures/ip9-10184.html) | `6c8f018ab4a5cc2eb7343a253e10a502` |
 | IP2-10337 Three Villas Above Port Andratx | [/brochures/ip2-10337.html](https://www.imperial-properties.com/brochures/ip2-10337.html) | `cbb81705856be77a269a3a252fd7ed8f` |
@@ -60,7 +61,7 @@ writes `build/<ref>/page.html` (the article body) and `build/<ref>/files/` (uplo
 
 Property pages with a brochure (IP2- and IP9- references) get a **Brochure** button (in the page's language) beside WhatsApp, Call and Arrange a viewing, opening the brochure in a new tab; on phones it takes its own line. It comes from the "Property brochure button" body fragment (`articles/propertyBrochureButton.html`, id `37d241bea8213d698f583a253de3d268`), which `tools/brochures_pages.py` also writes from the brochure list.
 
-IP2-10926 (no film or tour on its listing) was built the same way by `tools/make_brochure_ip2_10926.py`, with photos chosen in the visual picker. IP9-10184 was built from the IP2-10886 flipbook by `tools/make_brochure_ip9_10184.py` (photos from the listing's gallery, wording from the listing).
+IP2-10918 (with its Vimeo film) and IP2-10926 (no film or tour on its listing) was built the same way by `tools/make_brochure_ip2_10918.py` / `tools/make_brochure_ip2_10926.py`, with photos chosen in the visual picker. IP9-10184 was built from the IP2-10886 flipbook by `tools/make_brochure_ip9_10184.py` (photos from the listing's gallery, wording from the listing).
 
 **Phone page turns.** The brochures use the 3D page turn, which works well on Android. On iPhones it flickered (a grey flash while turning), caused by the dimming layer drawn over the page during the turn. All four brochures now have one CSS rule that removes that layer on phones only (`body.single .face::before{display:none!important}`); the turn itself and the desktop view are unchanged. Confirmed on an iPhone with IP9-10184 first. `tools/phone_flip_fix.py` is an unused heavier alternative (cross-fade instead of flip).
 
@@ -80,7 +81,7 @@ node tests/check-brochure-overflow.js brochures/de/*.html
 RW_SESSION=<id> python3 tools/publish_translations.py de create   # or update
 ```
 
-The translated pages use the same photo and font files on the CDN as the English ones, so nothing is uploaded. The translations were written by a model, not a native-speaking translator: they are worth a read-through by someone who speaks each language. `tests/check-brochure-overflow.js` flags text that runs off a page or over its page number. When a brochure changes in English, re-run `extract` (new strings get new ids), translate the new ones, then `apply` and `update` for each language.
+The translated pages use the same photo and font files on the CDN as the English ones, so nothing is uploaded. The translations were written by a model, not a native-speaking translator: they are worth a read-through by someone who speaks each language. `tests/check-brochure-overflow.js` flags text that runs off a page or over its page number. `build/` is not committed, so a new container has no earlier translation files: translate only the new brochure (`extract`, translate the strings whose context starts with its ref plus the `script` ones, `apply <lang> <ref>`). When a brochure changes in English, re-run `extract` (new strings get new ids), translate the new ones, then `apply` and `update` for each language.
 
 ## Publishing
 

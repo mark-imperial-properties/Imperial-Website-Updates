@@ -2,7 +2,7 @@
 
     python3 tools/translate_brochure.py extract
         writes build/translate/strings.json: every English string in the four brochures, once.
-    python3 tools/translate_brochure.py apply <lang>
+    python3 tools/translate_brochure.py apply <lang> [<ref>]
         reads build/translate/<lang>.json ({id: translation}) and writes
         brochures/<lang>/<ref>.html for every brochure, in that language.
 
@@ -18,7 +18,7 @@ from urllib.parse import quote, unquote
 sys.path.insert(0, os.path.dirname(__file__))
 from brochure_list import BROCHURES
 
-FILES = {"ip2-10926": "brochures/ip2-10926.html", "ip9-10184": "brochures/ip9-10184.html", "ip2-10337": "brochures/ip2-10337.html",
+FILES = {"ip2-10918": "brochures/ip2-10918.html", "ip2-10926": "brochures/ip2-10926.html", "ip9-10184": "brochures/ip9-10184.html", "ip2-10337": "brochures/ip2-10337.html",
          "ip2-10322": "brochures/ip2-10322.html", "ip2-10886": "brochures/ip2-10886.html"}
 OUT = "build/translate"
 SITE = "https://www.imperial-properties.com"
@@ -86,11 +86,13 @@ def extract():
     print(len(out), "strings,", sum(len(x["en"]) for x in out), "characters")
 
 
-def apply(lang):
+def apply(lang, only=None):
     strings = json.load(open(f"{OUT}/strings.json", encoding="utf-8"))
     tr = json.load(open(f"{OUT}/{lang}.json", encoding="utf-8"))
     by_en = {}
     for s in strings:
+        if only and s["id"] not in tr:
+            continue  # translating one brochure: the other brochures' strings are not needed
         if s["id"] not in tr:
             sys.exit(f"{lang}: no translation for {s['id']} {s['en']!r}")
         by_en.setdefault(s["en"], tr[s["id"]])
@@ -98,6 +100,8 @@ def apply(lang):
     missing = set()
     for brochure in BROCHURES:
         ref = brochure["ref"]
+        if only and ref != only:
+            continue
         page = open(FILES[ref], encoding="utf-8").read()
         parts = []
         for m in TOKEN.finditer(page):
@@ -157,4 +161,4 @@ def script_ui(script, t):
 
 
 if __name__ == "__main__":
-    {"extract": extract, "apply": lambda: apply(sys.argv[2])}[sys.argv[1]]()
+    {"extract": extract, "apply": lambda: apply(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)}[sys.argv[1]]()

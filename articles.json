@@ -395,5 +395,60 @@
       "location": "/brochures/ru/ip2-10926.html",
       "publish": true
     }
+  },
+  "brochure10918": {
+    "id": "4568a55b532d9f871d983a25d8953abc",
+    "file": "build/ip2-10918/page.html",
+    "source": "brochures/ip2-10918.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure · Seafront Apartment · Port Adriano · IP2-10918",
+      "location": "/brochures/ip2-10918.html",
+      "publish": true
+    }
+  },
+  "brochure10918.es": {
+    "id": "8870d1484b822c90fcf83a25d8977ace",
+    "file": "build/es/ip2-10918/page.html",
+    "source": "brochures/es/ip2-10918.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [ES] · Seafront Apartment · Port Adriano · IP2-10918",
+      "location": "/brochures/es/ip2-10918.html",
+      "publish": true
+    }
+  },
+  "brochure10918.de": {
+    "id": "ca81a7bb4f3f132003c03a25d897861b",
+    "file": "build/de/ip2-10918/page.html",
+    "source": "brochures/de/ip2-10918.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [DE] · Seafront Apartment · Port Adriano · IP2-10918",
+      "location": "/brochures/de/ip2-10918.html",
+      "publish": true
+    }
+  },
+  "brochure10918.fr": {
+    "id": "cad158ba7be411cc4fe93a25d897909b",
+    "file": "build/fr/ip2-10918/page.html",
+    "source": "brochures/fr/ip2-10918.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [FR] · Seafront Apartment · Port Adriano · IP2-10918",
+      "location": "/brochures/fr/ip2-10918.html",
+      "publish": true
+    }
+  },
+  "brochure10918.ru": {
+    "id": "ece897728d36d5645d993a25d8979afa",
+    "file": "build/ru/ip2-10918/page.html",
+    "source": "brochures/ru/ip2-10918.html",
+    "fields": {
+      "type": 26,
+      "name": "Brochure [RU] · Seafront Apartment · Port Adriano · IP2-10918",
+      "location": "/brochures/ru/ip2-10918.html",
+      "publish": true
+    }
   }
 }

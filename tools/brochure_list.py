@@ -4,6 +4,12 @@ CDN = "https://media.realtyware.net/origins/44840e1891b9509a52c739e68c104369/doc
 
 # Newest first. "property" is the listing's address in each language (the hreflang links on its page).
 BROCHURES = [
+    {"ref": "ip2-10918", "property": {
+        "en": "/en/IP2-10918-apartment-calvia-mallorca-01A24D",
+        "es": "/es/IP2-10918-apartamento-calvia-mallorca-01A24D",
+        "de": "/de/IP2-10918-appartement-calvia-mallorca-01A24D",
+        "fr": "/fr/IP2-10918-appartement-calvia-mallorca-01A24D",
+        "ru": "/ru/IP2-10918-calvia-mallorca-01A24D"}},
     {"ref": "ip2-10926", "property": {
         "en": "/en/IP2-10926-villa-calvia-mallorca-01A601",
         "es": "/es/IP2-10926-villa-calvia-mallorca-01A601",
